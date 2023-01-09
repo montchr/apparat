@@ -8,26 +8,43 @@
   inputs.std.url = "github:divnix/std";
   inputs.std.inputs.nixpkgs.follows = "nixpkgs";
 
+  inputs.blank.url = "github:divnix/blank";
   inputs.dmerge.follows = "std/dmerge";
+
+  inputs = {
+    ##: Placeholder Inputs
+    nix-colors.follows = "blank";
+  };
 
   outputs = {flake-parts, ...} @ inputs:
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
       std.grow.cellsFrom = ./cells;
       std.grow.cellBlocks = with inputs.std.blockTypes; [
-        ##: --- public ---
+        ###: === PUBLIC ===
 
-        #: lib
-        (functions "functions")
+        ##: lib
         (nixago "nixago")
         (installables "packages")
+        (functions "attrs")
+        (functions "colors")
+        (functions "ids")
+        (functions "lib")
+        (functions "modules")
+        (functions "net")
+        (functions "nums")
+        (functions "options")
+        (functions "strings")
+        (functions "systems")
+        (functions "types")
+        (functions "typography")
 
-        #: presets
+        ##: presets
         (nixago "nixago")
 
-        ##: --- internal ---
+        ###: === INTERNAL ===
 
-        #: _automation
+        ##: _automation
         (devshells "devshells")
         (data "devshellCategories")
         (nixago "nixago")
@@ -36,6 +53,7 @@
         devShells = [["_automation" "devshells"]];
         packages = [["_automation" "packages"]];
       };
+      # FIXME: fixme is fixed
       # FIXME: this is required, but shouldn't be -- needs upstream fix
       # https://github.com/divnix/std/issues/235
       std.grow.nixpkgsConfig = {};

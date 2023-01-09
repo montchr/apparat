@@ -15,6 +15,21 @@
         "type": "github"
       }
     },
+    "blank_2": {
+      "locked": {
+        "lastModified": 1625557891,
+        "narHash": "sha256-O8/MWsPBGhhyPoPLHZAuoZiiHo9q6FLlEeIDEXuj6T4=",
+        "owner": "divnix",
+        "repo": "blank",
+        "rev": "5a5d2684073d9f563072ed07c871d577a6c614a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "divnix",
+        "repo": "blank",
+        "type": "github"
+      }
+    },
     "devshell": {
       "inputs": {
         "flake-utils": [
@@ -224,11 +239,15 @@
     },
     "root": {
       "inputs": {
+        "blank": "blank",
         "dmerge": [
           "std",
           "dmerge"
         ],
         "flake-parts": "flake-parts",
+        "nix-colors": [
+          "blank"
+        ],
         "nixpkgs": "nixpkgs",
         "std": "std"
       }
@@ -239,7 +258,7 @@
           "std",
           "blank"
         ],
-        "blank": "blank",
+        "blank": "blank_2",
         "devshell": "devshell",
         "dmerge": "dmerge",
         "flake-utils": "flake-utils",

@@ -3,9 +3,11 @@
 {
   inputs,
   cell,
-}:
-inputs.cells.lib.functions.enumAttrs [
-  "general"
-  "legal"
-  "maintenance"
-]
+}: let
+  inherit (inputs.cells.lib.attrs) enumAttrs;
+in
+  enumAttrs [
+    "general"
+    "legal"
+    "maintenance"
+  ]
