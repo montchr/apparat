@@ -53,10 +53,6 @@
         devShells = [["_automation" "devshells"]];
         packages = [["_automation" "packages"]];
       };
-      # FIXME: fixme is fixed
-      # FIXME: this is required, but shouldn't be -- needs upstream fix
-      # https://github.com/divnix/std/issues/235
-      std.grow.nixpkgsConfig = {};
       flake.templates.default = {
         path = ./.;
         description = "flib";
