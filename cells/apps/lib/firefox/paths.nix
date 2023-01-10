@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
 # via https://github.com/nix-community/home-manager/blob/e1f1160284198a68ea8c7fffbbb1436f99e46ef9/modules/programs/firefox.nix#L11-L20
 hostPlatform: rec {
   mozillaConfig =
