@@ -7,12 +7,13 @@
 }: let
   l = inputs.nixpkgs.lib // builtins;
   t = l.types;
+
   args = {inherit l t cell;};
-in rec {
+
   addrs = import ./types/addrs.nix args;
   keys = import ./types/keys.nix args;
   names = import ./types/names.nix args;
-
+in rec {
   inherit (addrs) addr addr4 addr6 cidr cidr4 cidr6;
   inherit (keys) binary-cache-pubkey pgp-pubkey ssh-pubkey ssh-privkey wireguard-pubkey;
   inherit (names) hostname label username filename absolute-pathname pathname;

@@ -2,11 +2,10 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
+  l,
   inputs,
   cell,
-}: let
-  l = inputs.nixpkgs.lib // builtins;
-in rec {
+}: rec {
   flattenTree = import ./modules/flattenTree.nix {inherit l;};
   rakeMapLeaves = import ./modules/rakeMapLeaves.nix {inherit l;};
   rakeLeaves = path: rakeMapLeaves path l.id;

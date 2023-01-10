@@ -2,11 +2,11 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
+  l,
   inputs,
   cell,
 }: let
-  inherit (inputs.cells.lib.bool) iif;
-  l = inputs.nixpkgs.lib // builtins;
+  inherit (cell.functions.bool) iif;
 in rec {
   /*
   boolToYesNo :: boolean -> string

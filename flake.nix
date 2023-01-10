@@ -23,21 +23,14 @@
       std.grow.cellBlocks = with inputs.std.blockTypes; [
         ###: === PUBLIC ===
 
+        ##: apps
+        (functions "lib")
+
         ##: lib
         (nixago "nixago")
         (installables "packages")
-        (functions "attrs")
-        (functions "colors")
-        (functions "ids")
         (functions "lib")
-        (functions "modules")
-        (functions "net")
-        (functions "nums")
-        (functions "options")
-        (functions "strings")
-        (functions "systems")
         (functions "types")
-        (functions "typography")
 
         ##: presets
         (nixago "nixago")
@@ -51,6 +44,10 @@
       ];
       std.harvest = {
         devShells = [["_automation" "devshells"]];
+        lib = [
+          ["lib" "lib"]
+          ["apps" "lib"]
+        ];
         packages = [["_automation" "packages"]];
       };
       flake.templates.default = {

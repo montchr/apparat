@@ -2,10 +2,11 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
+  l,
   inputs,
   cell,
 }: let
-  l = inputs.nixpkgs.lib // builtins;
+  # supportedSystems = inputs.self.systems;
 in rec {
   isDarwin = l.hasSuffix "-darwin";
   isLinux = l.hasSuffix "-linux";

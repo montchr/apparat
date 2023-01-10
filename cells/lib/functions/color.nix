@@ -2,15 +2,14 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
+  l,
   inputs,
   cell,
 }: let
-  inherit (cell.strings) maybeApplyPrefix;
+  inherit (cell.functions.strings) maybeApplyPrefix;
   inherit (inputs.std.cells.errors) requireInput;
   inherit (nix-colors) colorSchemes;
   nix-colors = requireInput "nix-colors" "github:Misterio77/nix-colors" "flib.lib.color";
-
-  l = inputs.nixpkgs.lib // builtins;
 in rec {
   /*
   getColorScheme _schemeName_
@@ -39,13 +38,13 @@ in rec {
   asHexColors = l.mapAttrs (_: maybeApplyPrefix "#");
 
   /*
-  semanticAliases _colorSchemeValues_
+  semanticColorAliases _colorSchemeValues_
   :: AttrSet -> AttrSet
   @partial
 
   Mapping of common semantic usages to Base16 color values.
   */
-  semanticAliases = import ./color/semanticAliases.nix;
+  semanticColorAliases = import ./color/semanticAliases.nix;
 
   inverseSchemeType = type:
     if ("dark" == type)

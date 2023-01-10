@@ -5,7 +5,7 @@ cellArgs @ {
   inputs,
   cell,
 }: let
-  inherit (inputs.cells) lib;
+  inherit (inputs.cells.lib) lib;
   inherit (lib.modules) importTree;
   l = inputs.nixpkgs.lib // builtins;
 in

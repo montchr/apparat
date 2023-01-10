@@ -2,11 +2,10 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
+  l,
   inputs,
   cell,
-}: let
-  l = inputs.nixpkgs.lib // builtins;
-in rec {
+}: rec {
   treesWithValue = import ./attrs/treesWithValue.nix {inherit l;};
 
   /*

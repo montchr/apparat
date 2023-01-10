@@ -2,11 +2,10 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
+  l,
   inputs,
   cell,
-}: let
-  l = inputs.nixpkgs.lib // builtins;
-in rec {
+}: rec {
   /*
   Type: genid_uint31 :: string -> int
 
