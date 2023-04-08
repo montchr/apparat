@@ -9,16 +9,6 @@
   inherit (cell.functions.bool) iif;
 in rec {
   /*
-  boolToYesNo :: boolean -> string
-
-  Convert a boolean to a "yes" or "no" string.
-  */
-  boolToYesNo = value:
-    if value
-    then "yes"
-    else "no";
-
-  /*
   test _pattern_ _subject_
   :: string -> any -> bool
 

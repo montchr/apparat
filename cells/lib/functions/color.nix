@@ -44,7 +44,7 @@ in rec {
 
   Mapping of common semantic usages to Base16 color values.
   */
-  semanticColorAliases = import ./color/semanticAliases.nix;
+  semanticColorAliases = import ./color/aliases.nix;
 
   inverseSchemeType = type:
     if ("dark" == type)

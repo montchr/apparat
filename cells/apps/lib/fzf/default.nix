@@ -1,5 +1,4 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   inputs,
@@ -7,7 +6,7 @@
   l,
 }: let
   inherit (inputs.cells) lib;
-  inherit (lib.colors) asHexColors;
+  inherit (lib.colors) withHexPrefixes;
   inherit (l.generators) mkKeyValueDefault;
 in rec {
   /*
@@ -27,5 +26,5 @@ in rec {
 
   Type: makeThemeAttrs :: AttrSet -> AttrSet
   */
-  makeThemeAttrs = args: asHexColors (import ./makeThemeAttrs.nix args);
+  makeThemeAttrs = args: withHexPrefixes (import ./makeThemeAttrs.nix args);
 }

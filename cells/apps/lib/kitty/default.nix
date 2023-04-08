@@ -1,5 +1,4 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   l,
@@ -7,8 +6,7 @@
   cell,
 }: let
   inherit (inputs.cells) lib;
-  inherit (lib.bool) iif;
-  inherit (lib.colors) asHexColors;
+  inherit (lib.colors) withHexPrefixes;
   inherit (lib.strings) boolToYesNo;
   inherit (l.generators) mkKeyValueDefault toKeyValue;
 in rec {
@@ -20,24 +18,26 @@ in rec {
   makeSymbolsMap = k: mkKeyValueDefault {} " " (codepoints.string k);
 
   /*
-  makeThemeAttrs _colorValues_
-  :: AttrSet -> AttrSet
-
   Reshape a Base16 color scheme into attrs of hex color strings describing a
   kitty theme.
+
+  Type: makeThemeAttrs :: AttrSet -> AttrSet
   */
-  makeThemeAttrs = args: asHexColors (import ./makeThemeAttrs.nix args);
+  makeThemeAttrs = args: withHexPrefixes (import ./makeThemeAttrs.nix args);
 
   /*
-  makeConf :: AttrSet -> string
-  @partial
-
   Generate a kitty configuration string from an attrset.
+
+  Type: makeConf :: AttrSet -> string
+  @partial
   */
   makeConf = toKeyValue {
     listsAsDuplicateKeys = true;
     mkKeyValue = k: v: let
-      v' = iif l.isBool v (boolToYesNo v) v;
+      v' =
+        if l.isBool v
+        then boolToYesNo v
+        else v;
     in
       mkKeyValueDefault {} " " k v';
   };
