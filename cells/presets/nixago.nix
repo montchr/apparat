@@ -5,28 +5,27 @@
   inputs,
   cell,
 }: let
-  inherit (inputs) nixpkgs;
-  inherit (inputs.std) std;
+  inherit (inputs) nixpkgs std;
   inherit (inputs.cells) lib;
   l = inputs.nixpkgs.lib // builtins;
 in {
   commitlint = lib.nixago.commitlint {
-    configData = import ./nixago/commitlint.nix;
+    data = import ./nixago/commitlint.nix;
   };
-  editorconfig = std.nixago.editorconfig {
-    configData = import ./nixago/editorconfig.nix;
+  editorconfig = std.lib.cfg.editorconfig {
+    data = import ./nixago/editorconfig.nix;
   };
-  lefthook = std.nixago.lefthook {
-    configData = import ./nixago/lefthook.nix;
+  lefthook = std.lib.cfg.lefthook {
+    data = import ./nixago/lefthook.nix;
   };
   prettier = lib.nixago.prettier {
-    configData = import ./nixago/prettier.nix;
+    data = import ./nixago/prettier.nix;
   };
   statix = lib.nixago.statix {
-    configData = import ./nixago/statix.nix;
+    data = import ./nixago/statix.nix;
   };
-  treefmt = std.nixago.treefmt {
-    configData = import ./nixago/treefmt.nix;
+  treefmt = std.lib.cfg.treefmt {
+    data = import ./nixago/treefmt.nix;
     packages = [
       nixpkgs.alejandra
       nixpkgs.deadnix
