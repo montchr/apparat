@@ -1,10 +1,6 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  l,
-  inputs,
-  cell,
-}: let
+{l, ...}: let
   # <https://learn.microsoft.com/en-us/typography/opentype/spec/os2#usweightclass>
   otfWeights = {
     thin = 100;
@@ -27,7 +23,7 @@
   };
 
   fontWeights = otfWeights // aliases;
-in rec {
+in {
   inherit fontWeights;
 
   /*

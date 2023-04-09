@@ -7,12 +7,14 @@
   inputs.flake-parts.url = "github:hercules-ci/flake-parts";
   inputs.std.url = "github:divnix/std";
   inputs.std.inputs.nixpkgs.follows = "nixpkgs";
+  inputs.haumea.url = "github:nix-community/haumea";
+  inputs.haumea.inputs.nixpkgs.follows = "nixpkgs";
 
   inputs.blank.url = "github:divnix/blank";
   inputs.dmerge.follows = "std/dmerge";
 
+  ##: Placeholder Inputs
   inputs = {
-    ##: Placeholder Inputs
     nix-colors.follows = "blank";
   };
 

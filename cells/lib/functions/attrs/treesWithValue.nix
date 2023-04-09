@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
-{l}:
+{l, ...}:
 /*
 Given a nested attrset and an attribute path, return the names of the
 top-level attributes whose attribute value at the given path matches a

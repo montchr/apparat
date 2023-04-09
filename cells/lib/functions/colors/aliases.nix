@@ -1,9 +1,17 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-###: semantic color aliases
-#
-# - https://github.com/tinted-theming/base24/blob/master/styling.md
-colors: (with colors; {
+/*
+aliases _colorSchemeValues_
+:: AttrSet -> AttrSet
+@partial
+
+Mapping of common semantic usages to Base16 color values.
+
+## REFERENCES
+
+- <https://github.com/tinted-theming/base24/blob/master/styling.md>
+*/
+_: colors: (with colors; {
   background = base00;
   foreground = base05;
   selection.bg = base05;

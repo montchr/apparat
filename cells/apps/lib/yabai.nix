@@ -3,7 +3,7 @@
 {
   l,
   inputs,
-  cell,
+  ...
 }: let
   inherit (inputs.cells) lib;
   inherit (lib.booleans) boolToOnOffString;

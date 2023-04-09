@@ -1,13 +1,11 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   l,
-  inputs,
-  cell,
-}: rec {
-  treesWithValue = import ./attrs/treesWithValue.nix {inherit l;};
-
+  self,
+  super,
+  ...
+}: {
   /*
   Convert a list of strings to an attrset where the keys match the values.
 
@@ -33,7 +31,7 @@
     lib.treesWithEnabledLeaf ["programs" "emacs" "enable"] users
       => [ "foo" ]
   */
-  treesWithEnabledLeaf = treesWithValue (_: v: v);
+  treesWithEnabledLeaf = super.treesWithValue (_: v: v);
 
   /*
   hasEnabledLeaf :: [String] -> AttrSet -> Bool
@@ -59,6 +57,6 @@
   ```
   */
   hasEnabledLeaf = path: attrs: let
-    trees = treesWithEnabledLeaf (path ++ ["enable"]) attrs;
+    trees = self.treesWithEnabledLeaf (path ++ ["enable"]) attrs;
   in ((l.length trees) >= 1);
 }

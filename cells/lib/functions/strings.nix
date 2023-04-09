@@ -3,18 +3,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   l,
-  inputs,
-  cell,
+  root,
+  ...
 }: let
-  inherit (cell.functions.bool) iif;
-in rec {
-  /*
-  test _pattern_ _subject_
-  :: string -> any -> bool
-
-  Test whether a value matches a provided regex pattern exactly.
-  */
-  test = re: x: l.isString x && testString re x;
+  inherit (root.booleans) tern;
 
   /*
   testString _pattern_ _subject_
@@ -37,6 +29,16 @@ in rec {
     => "Fnord"
   */
   transformFirstChar = f: s: (f (l.substring 0 1 s)) + l.substring 1 (-1) s;
+in {
+  inherit testString transformFirstChar;
+
+  /*
+  test _pattern_ _subject_
+  :: string -> any -> bool
+
+  Test whether a value matches a provided regex pattern exactly.
+  */
+  test = re: x: l.isString x && testString re x;
 
   /*
   lowerFirstChar _subject_
@@ -81,19 +83,5 @@ in rec {
 
   Prepend a string to a string if not already present.
   */
-  maybeApplyPrefix = prefix: str: iif (l.hasPrefix prefix str) str (prefix + str);
-
-  # TODO: untested, unfinished, and probably not worth it
-  # simpleTitleCase = s: let
-  #   words = l.splitString (trim s);
-  #   lowerWords = ["of" "the" "as" "for" "but" "and" "a" "an" "or" "nor"];
-  #   maybeCapFirst = s: let
-  #     s' = l.toLower s;
-  #   in
-  #     if (! (l.elem s' lowerWords))
-  #     then (upperFirstChar s)
-  #     else s';
-  #   words' = l.map maybeCapFirst (l.drop 1 words);
-  # in
-  #   l.concatStringsSep " " ([(upperFirstChar (l.head words))] ++ words');
+  maybeApplyPrefix = prefix: str: tern (l.hasPrefix prefix str) str (prefix + str);
 }

@@ -3,19 +3,20 @@
 {
   l,
   inputs,
-  cell,
+  super,
+  ...
 }: let
-  inherit (inputs.cells) lib;
+  inherit (inputs.cells.lib) lib;
   inherit (lib.colors) withHexPrefixes;
   inherit (lib.strings) boolToYesNo;
   inherit (l.generators) mkKeyValueDefault toKeyValue;
-in rec {
-  codepoints = import ./codepoints.nix {inherit l;};
-
+in {
   /*
   @partial
+
+  FIXME: docs
   */
-  makeSymbolsMap = k: mkKeyValueDefault {} " " (codepoints.string k);
+  makeSymbolsMap = k: mkKeyValueDefault {} " " (super.codepoints.string k);
 
   /*
   Reshape a Base16 color scheme into attrs of hex color strings describing a
@@ -23,7 +24,7 @@ in rec {
 
   Type: makeThemeAttrs :: AttrSet -> AttrSet
   */
-  makeThemeAttrs = args: withHexPrefixes (import ./makeThemeAttrs.nix args);
+  makeThemeAttrs = args: withHexPrefixes (import ./__makeThemeAttrs.nix args);
 
   /*
   Generate a kitty configuration string from an attrset.

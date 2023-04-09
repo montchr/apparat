@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
-###: <https://git.thalheim.io/Mic92/stockholm/src/commit/0b2952f4ed9572521f7c4a21904943ac33c602b0/lib/uri.nix>
-{l}: rec {
-  # Regular expression to match URIs per RFC3986
-  # via <http://jmrware.com/articles/2009/uri_regexp/URI_regex.html#uri-40>
+###: Source: <https://git.thalheim.io/Mic92/stockholm/src/commit/0b2952f4ed9572521f7c4a21904943ac33c602b0/lib/uri.nix>
+{l, ...}: let
+  /*
+  Regular expression to match URIs per RFC3986
+  via <http://jmrware.com/articles/2009/uri_regexp/URI_regex.html#uri-40>
+  */
   native-regex = ''
     # RFC-3986 URI component:  URI
     [A-Za-z][A-Za-z0-9+\-.]* :                                      # scheme ":"
@@ -50,6 +51,10 @@
     (?:\# (?:[A-Za-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9A-Fa-f]{2})* )?   # [ "#" fragment ]
   '';
 
+  /*
+  POSIX regular expression to match URIs per RFC3986
+  via <http://jmrware.com/articles/2009/uri_regexp/URI_regex.html#uri-40>
+  */
   posix-extended-regex = let
     removeComment = s:
       l.elemAt (l.match "^((\\\\#|[^#])*)(#.*)?$" s) 0;
@@ -72,4 +77,4 @@
       (l.replaceStrings ["(?:"] ["("])
       removeWhitespace
     ]);
-}
+in {inherit native-regex posix-extended-regex;}

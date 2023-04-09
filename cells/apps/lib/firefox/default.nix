@@ -1,13 +1,6 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  l,
-  inputs,
-  cell,
-}: {
-  mixins.monospaceText = import ./mixins/monospaceText.nix;
-  paths = import ./paths.nix;
-
+{l, ...}: {
   toUserPrefLine = k: v: "user_pref(\"${k}\", ${l.toJSON v});\n";
 
   evalSettings = {
