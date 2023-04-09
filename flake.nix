@@ -42,12 +42,12 @@
         (data "devshellCategories")
         (nixago "nixago")
       ];
+      std.pick.lib = [
+        ["lib" "lib"]
+        ["apps" "lib"]
+      ];
       std.harvest = {
         devShells = [["_automation" "devshells"]];
-        lib = [
-          ["lib" "lib"]
-          ["apps" "lib"]
-        ];
         packages = [["_automation" "packages"]];
       };
       flake.templates.default = {
