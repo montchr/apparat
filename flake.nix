@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2022 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  description = "flib: a mindless exercise in flake libations";
+  description = "apparat";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   inputs.flake-parts.url = "github:hercules-ci/flake-parts";
@@ -54,7 +54,7 @@
       };
       flake.templates.default = {
         path = ./.;
-        description = "flib";
+        description = "apparat";
       };
       imports = [inputs.std.flakeModule];
     };

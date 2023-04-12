@@ -8,7 +8,7 @@
   inherit (inputs) nixpkgs std;
   inherit (inputs.cells) presets;
   l = inputs.nixpkgs.lib // builtins;
-  name = "flib";
+  name = "apparat";
   cats = cell.devshellCategories;
 in
   l.mapAttrs (_: std.lib.dev.mkShell) {

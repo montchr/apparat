@@ -24,7 +24,7 @@ cachix-exec := "cachix watch-exec --jobs 2 " + cachix-cache-name
 ##: directories/paths
 prj-root := env_var('PRJ_ROOT')
 # TODO: use env var for prj name?
-prj-name := 'flib'
+prj-name := 'apparat'
 # `package.json` runnables
 export PATH := "./node_modules/.bin:" + env_var('PATH')
 
