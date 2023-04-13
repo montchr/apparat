@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "files.associations": {
+      "*.css": "tailwindcss",
+      "dep5": "debian-copyright"
+    },
+    "editor.formatOnSave": true,
+    "editor.quickSuggestions": {
+      "strings": true
+    },
+    "search.exclude": {
+      "**/.yarn": true,
+      "**/.pnp.*": true
+    },
+    "typescript.enablePromptUseWorkspaceTsdk": true,
+    "stylelint.reportDescriptionlessDisables": true,
+    "stylelint.reportInvalidScopeDisables": true,
+    "stylelint.reportNeedlessDisables": true
+  }
+}

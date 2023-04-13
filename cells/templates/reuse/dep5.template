@@ -1,0 +1,43 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: <project-name>
+Upstream-Contact: <Project-Author> <<author-email>>
+Copyright: 2023 <Project-Author> <<author-email>>
+License: GPL-3.0-or-later
+Source: <project-url>
+
+Files: *.yaml
+       *.yml
+       */*.d.ts
+Copyright: 2023 <Project-Author> <<author-email>>
+License: GPL-3.0-or-later
+
+Files: */.editorconfig
+       */.env*
+       */.eslintignore
+       */.gitignore
+       */.htaccess
+       */.prettierignore
+       .editorconfig
+       .env*
+       .eslintignore
+       .gitattributes
+       .gitignore
+       .gitmodules
+       .prettierignore
+       *.properties
+       .vscode/*
+       .yarn/*
+       *.json
+       *.lock
+       *.template
+       *.toml
+Copyright: 2023 <Project-Author> <<author-email>>
+License: CC0-1.0
+
+Files: *.md
+       *.mdx
+       *.txt
+       **/stories/*
+       **/*.stories.*
+Copyright: 2023 <Project-Author> <<author-email>>
+License: CC-BY-NC-SA-4.0

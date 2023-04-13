@@ -24,6 +24,7 @@
       std.grow.cellsFrom = ./cells;
       std.grow.cellBlocks = with inputs.std.blockTypes; [
         (nixago "cfg")
+        (data "data")
         (devshells "devshells")
         (data "devshellCategories")
         (functions "devshellProfiles")
