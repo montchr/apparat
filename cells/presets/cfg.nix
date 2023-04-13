@@ -5,10 +5,10 @@
   cell,
 }: let
   inherit (inputs) nixpkgs std;
-  inherit (inputs.cells) lib;
+  inherit (inputs.cells) tools;
   l = inputs.nixpkgs.lib // builtins;
 in {
-  commitlint = lib.cfg.commitlint {
+  commitlint = tools.cfg.commitlint {
     data = import ./cfg/commitlint.nix;
   };
   editorconfig = std.lib.cfg.editorconfig {
@@ -17,10 +17,10 @@ in {
   lefthook = std.lib.cfg.lefthook {
     data = import ./cfg/lefthook.nix;
   };
-  prettier = lib.cfg.prettier {
+  prettier = tools.cfg.prettier {
     data = import ./cfg/prettier.nix;
   };
-  statix = lib.cfg.statix {
+  statix = tools.cfg.statix {
     data = import ./cfg/statix.nix;
   };
   treefmt = std.lib.cfg.treefmt {

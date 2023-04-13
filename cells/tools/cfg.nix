@@ -6,7 +6,6 @@
 } @ cellArgs:
 builtins.mapAttrs (_: inputs.std.lib.dev.mkNixago) {
   commitlint = import ./cfg/commitlint.nix cellArgs;
-  lint-staged = import ./cfg/lint-staged.nix cellArgs;
   prettier = import ./cfg/prettier.nix cellArgs;
   statix = import ./cfg/statix.nix cellArgs;
 }

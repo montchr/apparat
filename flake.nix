@@ -36,7 +36,7 @@
       ];
       std.harvest = {
         devShells = [["_automation" "devshells"]];
-        packages = [];
+        # packages = [];
       };
       flake.templates.default = {
         path = ./.;
