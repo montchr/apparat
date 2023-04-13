@@ -29,20 +29,20 @@
         (functions "lib")
 
         ##: lib
-        (nixago "nixago")
+        (nixago "cfg")
         (installables "packages")
         (functions "lib")
         (functions "types")
 
         ##: presets
-        (nixago "nixago")
+        (nixago "cfg")
 
         ###: === INTERNAL ===
 
         ##: _automation
         (devshells "devshells")
         (data "devshellCategories")
-        (nixago "nixago")
+        (nixago "cfg")
       ];
       std.pick.lib = [
         ["lib" "lib"]

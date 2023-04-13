@@ -8,23 +8,23 @@
   inherit (inputs.cells) lib;
   l = inputs.nixpkgs.lib // builtins;
 in {
-  commitlint = lib.nixago.commitlint {
-    data = import ./nixago/commitlint.nix;
+  commitlint = lib.cfg.commitlint {
+    data = import ./cfg/commitlint.nix;
   };
   editorconfig = std.lib.cfg.editorconfig {
-    data = import ./nixago/editorconfig.nix;
+    data = import ./cfg/editorconfig.nix;
   };
   lefthook = std.lib.cfg.lefthook {
-    data = import ./nixago/lefthook.nix;
+    data = import ./cfg/lefthook.nix;
   };
-  prettier = lib.nixago.prettier {
-    data = import ./nixago/prettier.nix;
+  prettier = lib.cfg.prettier {
+    data = import ./cfg/prettier.nix;
   };
-  statix = lib.nixago.statix {
-    data = import ./nixago/statix.nix;
+  statix = lib.cfg.statix {
+    data = import ./cfg/statix.nix;
   };
   treefmt = std.lib.cfg.treefmt {
-    data = import ./nixago/treefmt.nix;
+    data = import ./cfg/treefmt.nix;
     packages = [
       nixpkgs.alejandra
       nixpkgs.deadnix

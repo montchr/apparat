@@ -14,13 +14,13 @@ in
     default = {...}: {
       inherit name;
       nixago = [
-        (presets.nixago.commitlint {})
-        (presets.nixago.editorconfig {})
-        (presets.nixago.lefthook {})
-        (presets.nixago.prettier {})
-        (presets.nixago.treefmt {})
+        (presets.cfg.commitlint {})
+        (presets.cfg.editorconfig {})
+        (presets.cfg.lefthook {})
+        (presets.cfg.prettier {})
+        (presets.cfg.treefmt {})
 
-        (presets.nixago.statix {
+        (presets.cfg.statix {
           data = {
             disabled = ["useless_parens"];
           };
