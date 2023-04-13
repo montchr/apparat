@@ -23,26 +23,12 @@
       systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
       std.grow.cellsFrom = ./cells;
       std.grow.cellBlocks = with inputs.std.blockTypes; [
-        ###: === PUBLIC ===
-
-        ##: apps
-        (functions "lib")
-
-        ##: lib
         (nixago "cfg")
-        (installables "packages")
-        (functions "lib")
-        (functions "types")
-
-        ##: presets
-        (nixago "cfg")
-
-        ###: === INTERNAL ===
-
-        ##: _automation
         (devshells "devshells")
         (data "devshellCategories")
-        (nixago "cfg")
+        (functions "lib")
+        (installables "packages")
+        (functions "types")
       ];
       std.pick.lib = [
         ["lib" "lib"]
