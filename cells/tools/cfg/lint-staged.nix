@@ -4,5 +4,7 @@
   inputs,
   cell,
 }: {
-  lint-staged = inputs.nixpkgs.callPackage ./packages/lint-staged.nix {};
+  output = ".lintstagedrc.json";
+  format = "json";
+  data = {};
 }
