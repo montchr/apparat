@@ -35,7 +35,7 @@
     indent_style = "space";
   };
 
-  "{LICENSES/**,LICENSE,secrets/**}" = {
+  "{LICENSES/**,LICENSE,secrets/**,keys/**}" = {
     charset = "unset";
     end_of_line = "unset";
     insert_final_newline = "unset";

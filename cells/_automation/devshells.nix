@@ -13,26 +13,18 @@ in
   l.mapAttrs (_: std.lib.dev.mkShell) {
     default = {...}: {
       inherit name;
+      imports = [
+        presets.devshellProfiles.common
+        presets.devshellProfiles.github
+        presets.devshellProfiles.licensing
+        ##: upstream
+        std.std.devshellProfiles.default
+      ];
       nixago = [
         (presets.cfg.commitlint {})
-        (presets.cfg.editorconfig {})
         (presets.cfg.lefthook {})
-        (presets.cfg.prettier {})
-        (presets.cfg.treefmt {})
-
-        (presets.cfg.statix {
-          data = {
-            disabled = ["useless_parens"];
-          };
-        })
       ];
-      packages = [
-        nixpkgs.deadnix
-        nixpkgs.gh
-        nixpkgs.reuse
-        nixpkgs.statix
-        nixpkgs.treefmt
-      ];
+      packages = [];
       commands = [
         {
           package = nixpkgs.reuse;
@@ -43,6 +35,5 @@ in
           category = cats.general;
         }
       ];
-      imports = [std.std.devshellProfiles.default];
     };
   }

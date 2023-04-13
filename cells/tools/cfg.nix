@@ -5,6 +5,7 @@
   cell,
 } @ cellArgs:
 builtins.mapAttrs (_: inputs.std.lib.dev.mkNixago) {
+  cocogitto = import ./cfg/cocogitto.nix cellArgs;
   commitlint = import ./cfg/commitlint.nix cellArgs;
   prettier = import ./cfg/prettier.nix cellArgs;
   statix = import ./cfg/statix.nix cellArgs;

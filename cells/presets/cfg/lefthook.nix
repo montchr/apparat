@@ -5,7 +5,7 @@
     commands = {
       commitlint = {
         run = ''
-          # allow WIP, fixup!/squash! commits locally
+          # Allow WIP, fixup!/squash! commits locally
           [[ "$(head -n 1 {1})" =~ ^WIP(:.*)?$|^wip(:.*)?$|fixup\!.*|squash\!.* ]] \
             || commitlint --edit {1}
         '';

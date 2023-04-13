@@ -26,6 +26,7 @@
         (nixago "cfg")
         (devshells "devshells")
         (data "devshellCategories")
+        (functions "devshellProfiles")
         (functions "lib")
         (installables "packages")
         (functions "types")
