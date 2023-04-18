@@ -1,9 +1,11 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
+#
+# see: <https://github.com/kdrag0n/base16-kitty/blob/06bb401fa9a0ffb84365905ffbb959ae5bf40805/templates/default.mustache>
 {colors, ...}: (with colors; {
   ##: by role
-  foreground = base05;
   background = base00;
+  foreground = base05;
   selection_background = base05;
   selection_foreground = base00;
   url_color = base04;
@@ -26,17 +28,11 @@
   color6 = base0C;
   color7 = base05;
   color8 = base03;
-  color9 = base08;
-  color10 = base0B;
-  color11 = base0A;
-  color12 = base0D;
-  color13 = base0E;
-  color14 = base0C;
+  color9 = base09;
+  color10 = base01;
+  color11 = base02;
+  color12 = base04;
+  color13 = base06;
+  color14 = base0F;
   color15 = base07;
-  color16 = base09;
-  color17 = base0F;
-  color18 = base01;
-  color19 = base02;
-  color20 = base04;
-  color21 = base06;
 })
