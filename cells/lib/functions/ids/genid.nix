@@ -6,6 +6,7 @@
   root,
   ...
 }: let
+  inherit (root.constants) hexchars;
   inherit (root.nums) mod;
 
   /*
@@ -62,6 +63,6 @@
       name = c;
       value = i - 1;
     })
-    (l.stringToCharacters "0123456789abcdef"));
+    hexchars);
 in
   genid
