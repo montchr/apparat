@@ -5,13 +5,55 @@ aliases _colorSchemeValues_
 :: AttrSet -> AttrSet
 @partial
 
-Mapping of common semantic usages to Base16 color values.
+Mapping of domain or semantic usages to Base16 color values.
 
 ## REFERENCES
 
 - <https://github.com/tinted-theming/base24/blob/master/styling.md>
+- <https://github.com/tinted-theming/base17/blob/master/styling.md>
+- a bottomless pit of despair at the end of history...
 */
-_: colors: (with colors; {
+_: colors: let
+  term = with colors; {
+    black = base00;
+    brightBlack = base08;
+    red = base01;
+    brightRed = base09;
+    green = base02;
+    brightGreen = base0A;
+    yellow = base03;
+    brightYellow = base0B;
+    blue = base04;
+    brightBlue = base0C;
+    magenta = base05;
+    brightMagenta = base0D;
+    cyan = base06;
+    brightCyan = base0E;
+    white = base07;
+    brightWhite = base0F;
+  };
+
+  ansi = with term; {
+    "0" = black;
+    "1" = red;
+    "2" = green;
+    "3" = yellow;
+    "4" = blue;
+    "5" = magenta;
+    "6" = cyan;
+    "7" = white;
+    "8" = brightBlack;
+    "9" = brightRed;
+    "10" = brightGreen;
+    "11" = brightYellow;
+    "12" = brightBlue;
+    "13" = brightMagenta;
+    "14" = brightCyan;
+    "15" = brightWhite;
+  };
+in (with colors; {
+  inherit term ansi;
+
   background = base00;
   foreground = base05;
   selection.bg = base05;
