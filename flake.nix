@@ -18,7 +18,12 @@
     nix-colors.follows = "blank";
   };
 
-  outputs = {flake-parts, ...} @ inputs:
+  outputs = {
+    flake-parts,
+    std,
+    dmerge,
+    ...
+  } @ inputs:
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
       std.grow.cellsFrom = ./cells;
@@ -28,18 +33,31 @@
         (devshells "devshells")
         (data "devshellCategories")
         (functions "devshellProfiles")
+        (functions "functions")
         (functions "lib")
+        (functions "modules")
         (installables "packages")
         (functions "types")
-      ];
-      std.pick.lib = [
-        ["lib" "lib"]
-        ["apps" "lib"]
       ];
       std.harvest = {
         devShells = [["_automation" "devshells"]];
         # packages = [];
       };
+      flake.lib =
+        dmerge.merge
+        (std.pick inputs.self [
+          ["apparat" "lib"]
+          ["apps" "lib"]
+          ["lib" "functions"]
+        ]) {
+          types = std.pick inputs.self [
+            ["filesystem" "types"]
+            ["lib" "types"]
+            ["networking" "types"]
+            ["secrets" "types"]
+            ["users" "types"]
+          ];
+        };
       flake.templates.default = {
         path = ./.;
         description = "apparat";

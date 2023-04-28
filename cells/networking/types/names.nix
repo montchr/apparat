@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
+# SPDX-License-Identifier: GPL-3.0-or-later
+{
+  inputs,
+  cell,
+  ...
+}: let
+  inherit (inputs.cells.lib.functions.strings) test;
+  l = inputs.nixpkgs.lib // builtins;
+in rec {
+  # RFC952, B. Lexical grammar, <hname>
+  hostname = l.mkOptionType {
+    name = "hostname";
+    check = x: l.isString x && l.all label.check (l.splitString "." x);
+    merge = l.mergeOneOption;
+  };
+
+  # RFC952, B. Lexical grammar, <name>
+  # RFC1123, 2.1  Host Names and Numbers
+  label = l.mkOptionType {
+    name = "label";
+    # TODO(stockholm): case-insensitive labels
+    check = test "[0-9A-Za-z]([0-9A-Za-z-]*[0-9A-Za-z])?";
+    merge = l.mergeOneOption;
+  };
+}

@@ -6,7 +6,7 @@
   ...
 }: let
   inherit (inputs.cells) lib;
-  inherit (lib.booleans) boolToOnOffString;
+  inherit (lib.functions.booleans) boolToOnOffString;
 
   formatValue = v:
     if l.isBool v

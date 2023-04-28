@@ -3,11 +3,9 @@
 {
   inputs,
   cell,
-}: let
-  pkgs' = inputs.nixpkgs;
-in {
+}: {
   output = ".prettierrc.json";
   data = {};
   format = "json";
-  packages = [pkgs'.nodePackages.prettier];
+  packages = [inputs.nixpkgs.nodePackages.prettier];
 }

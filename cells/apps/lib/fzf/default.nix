@@ -5,8 +5,7 @@
   inputs,
   ...
 }: let
-  inherit (inputs.cells) lib;
-  inherit (lib.colors) withHexPrefixes;
+  inherit (inputs.cells.lib.functions) colors;
   inherit (l.generators) mkKeyValueDefault;
 in rec {
   /*
@@ -26,5 +25,5 @@ in rec {
 
   Type: makeThemeAttrs :: AttrSet -> AttrSet
   */
-  makeThemeAttrs = args: withHexPrefixes (import ./__makeThemeAttrs.nix args);
+  makeThemeAttrs = args: colors.withHexPrefixes (import ./__makeThemeAttrs.nix args);
 }

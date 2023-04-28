@@ -6,9 +6,7 @@
   super,
   ...
 }: let
-  inherit (inputs.cells.lib) lib;
-  inherit (lib.colors) withHexPrefixes;
-  inherit (lib.strings) boolToYesNo;
+  inherit (inputs.cells.lib.functions) booleans colors;
   inherit (l.generators) mkKeyValueDefault toKeyValue;
 in {
   /*
@@ -24,7 +22,7 @@ in {
 
   Type: makeThemeAttrs :: AttrSet -> AttrSet
   */
-  makeThemeAttrs = args: withHexPrefixes (import ./__makeThemeAttrs.nix args);
+  makeThemeAttrs = args: colors.withHexPrefixes (import ./__makeThemeAttrs.nix args);
 
   /*
   Generate a kitty configuration string from an attrset.
@@ -37,7 +35,7 @@ in {
     mkKeyValue = k: v: let
       v' =
         if l.isBool v
-        then boolToYesNo v
+        then booleans.boolToYesNo v
         else v;
     in
       mkKeyValueDefault {} " " k v';

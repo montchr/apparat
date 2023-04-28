@@ -1,36 +1,14 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  t,
+  inputs,
   cell,
 }: let
-  inherit (cell.strings) test;
+  inherit (inputs.cells.lib.functions.strings) test;
+  inherit (inputs.cells.networking.modules) host;
+  l = inputs.nixpkgs.lib // builtins;
+  t = l.types;
 in rec {
-  # RFC952, B. Lexical grammar, <hname>
-  hostname = l.mkOptionType {
-    name = "hostname";
-    check = x: l.isString x && l.all label.check (l.splitString "." x);
-    merge = l.mergeOneOption;
-  };
-
-  # RFC952, B. Lexical grammar, <name>
-  # RFC1123, 2.1  Host Names and Numbers
-  label = l.mkOptionType {
-    name = "label";
-    # TODO(stockholm): case-insensitive labels
-    check = test "[0-9A-Za-z]([0-9A-Za-z-]*[0-9A-Za-z])?";
-    merge = l.mergeOneOption;
-  };
-
-  # POSIX.1-2017, 3.216 Login Name
-  username = l.mkOptionType {
-    inherit (filename) check;
-    name = "POSIX login name";
-    merge = l.mergeOneOption;
-  };
-
   # POSIX.1‐2017, 3.281 Portable Filename
   filename = l.mkOptionType {
     name = "POSIX portable filename";
@@ -56,5 +34,25 @@ in rec {
     in
       l.isString x && (x == "/" || (l.length xs > 0 && l.all filename.check xs));
     merge = l.mergeOneOption;
+  };
+
+  # TODO(cdom): consider reworking this if it doesn't fit with our approach
+  fileLocation = t.submodule {
+    options = {
+      # TODO(stockholm): user
+      host = l.mkOption {
+        type = host;
+      };
+      # TODO(stockholm): merge with ssl.privkey.path
+      path = l.mkOption {
+        type = t.either t.path t.str;
+        apply = x:
+          {
+            path = toString x;
+            string = x;
+          }
+          .${l.typeOf x};
+      };
+    };
   };
 }

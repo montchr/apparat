@@ -1,21 +1,16 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  t,
-  types,
+  inputs,
   cell,
-  ...
 }: let
-  inherit (cell.ids) genid_uint31;
-  inherit
-    (types)
-    absolute-pathname
-    pgp-pubkey
-    ssh-pubkey
-    username
-    ;
+  inherit (inputs.cells) lib filesystem secrets;
+  inherit (lib.functions.ids) genid_uint31;
+  inherit (filesystem.types) absolute-pathname;
+  inherit (secrets.types) pgp-pubkey ssh-pubkey;
+  inherit (cell.types) username;
+  l = inputs.nixpkgs.lib // builtins;
+  t = l.types;
 in
   t.submodule ({config, ...}: {
     options = {

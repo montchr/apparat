@@ -6,11 +6,10 @@
 }: let
   inherit (inputs) haumea;
   l = inputs.nixpkgs.lib // builtins;
-in {
+in
   # FIXME: awkward `apps.lib.apps` necessary to get `self.lib.apps` flake output
-  apps = haumea.lib.load {
+  haumea.lib.load {
     src = ./lib;
-    inputs = {inherit l inputs;};
+    inputs = {inherit l inputs cell;};
     transformer = haumea.lib.transformers.liftDefault;
-  };
-}
+  }

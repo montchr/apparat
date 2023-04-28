@@ -3,11 +3,9 @@
 {
   inputs,
   cell,
-}: let
-  pkgs' = inputs.nixpkgs;
-in {
+}: {
   data = {};
   output = "cog.toml";
   format = "toml";
-  packages = [pkgs'.cocogitto];
+  packages = [inputs.nixpkgs.cocogitto];
 }

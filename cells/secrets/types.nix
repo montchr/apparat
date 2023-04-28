@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  t,
+  inputs,
   cell,
-}: {
+}: let
+  l = inputs.nixpkgs.lib // builtins;
+  t = l.types;
+in {
   binary-cache-pubkey = t.str;
   pgp-pubkey = t.str;
   ssh-pubkey = t.str;

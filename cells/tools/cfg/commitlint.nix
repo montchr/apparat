@@ -3,11 +3,9 @@
 {
   inputs,
   cell,
-}: let
-  pkgs' = inputs.nixpkgs;
-in {
+}: {
   data = {};
   output = ".commitlintrc.json";
   format = "json";
-  packages = [pkgs'.commitlint];
+  packages = [inputs.nixpkgs.commitlint];
 }

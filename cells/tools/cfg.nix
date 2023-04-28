@@ -3,10 +3,12 @@
 {
   inputs,
   cell,
-} @ cellArgs:
-builtins.mapAttrs (_: inputs.std.lib.dev.mkNixago) {
-  cocogitto = import ./cfg/cocogitto.nix cellArgs;
-  commitlint = import ./cfg/commitlint.nix cellArgs;
-  prettier = import ./cfg/prettier.nix cellArgs;
-  statix = import ./cfg/statix.nix cellArgs;
-}
+}: let
+  inherit (inputs) haumea;
+  l = inputs.nixpkgs.lib // builtins;
+in
+  l.mapAttrs (_: inputs.std.lib.dev.mkNixago)
+  (haumea.lib.load {
+    src = ./cfg;
+    inputs = {inherit inputs cell;};
+  })

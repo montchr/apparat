@@ -2,11 +2,13 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  t,
+  inputs,
   cell,
+  ...
 }: let
-  inherit (cell.strings) test;
+  inherit (inputs.cells.lib.functions.strings) test;
+  l = inputs.nixpkgs.lib // builtins;
+  t = l.types;
 in rec {
   addr = t.either addr4 addr6;
 

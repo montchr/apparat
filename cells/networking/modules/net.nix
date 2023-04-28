@@ -1,17 +1,13 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  t,
+  inputs,
   cell,
-  # normalize-ip6-addr,
-  types,
-  ...
 }: let
   inherit (cell) normalize-ip6-addr;
+  inherit (inputs.cells.lib.types) nums secrets;
   inherit
-    (types)
+    (cell.types)
     addr
     addr4
     addr6
@@ -20,9 +16,9 @@
     cidr6
     hostname
     label
-    uint
-    wireguard-pubkey
     ;
+  l = inputs.nixpkgs.lib // builtins;
+  t = l.types;
   net = t.submodule ({config, ...}: {
     options = {
       name = l.mkOption {
@@ -72,7 +68,7 @@
                 default = "${ip4.config.addr}/32";
               });
             prefixLength = l.mkOption ({
-                type = uint;
+                type = nums.uint;
               }
               // {
                 # FIXME(dotfield)
@@ -107,7 +103,7 @@
                 default = "${ip6.config.addr}/128";
               });
             prefixLength = l.mkOption ({
-                type = uint;
+                type = nums.uint;
               }
               // {
                 # FIXME(dotfield)
@@ -142,7 +138,7 @@
               default = 51820;
             };
             pubkey = l.mkOption {
-              type = wireguard-pubkey;
+              type = secrets.wireguard-pubkey;
             };
             subnets = l.mkOption {
               type = t.listOf cidr;
