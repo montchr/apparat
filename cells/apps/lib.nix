@@ -7,7 +7,6 @@
   inherit (inputs) haumea;
   l = inputs.nixpkgs.lib // builtins;
 in
-  # FIXME: awkward `apps.lib.apps` necessary to get `self.lib.apps` flake output
   haumea.lib.load {
     src = ./lib;
     inputs = {inherit l inputs cell;};

@@ -27,6 +27,11 @@
     inherit (std) blockTypes;
     inherit (dmerge) merge chainable chainMerge;
     l = inputs.nixpkgs.lib // builtins;
+    # Retain cell name in output.
+    pickle = v:
+      l.foldl' (x: y: x // y) {} (l.map
+        (v': {"${l.head v'}" = std.pick inputs.self v';})
+        v);
   in
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
@@ -47,24 +52,11 @@
         devShells = [["_automation" "devshells"]];
         # packages = [];
       };
-      flake.lib =
-        merge
-        (std.pick inputs.self [
-          ["apparat" "lib"]
-          ["apps" "lib"]
-          ["lib" "functions"]
-        ]) {
-          # Retain cell name in output.
-          types =
-            l.foldl' (x: y: x // y) {}
-            (l.map (v: {"${l.head v}" = std.pick inputs.self v;}) [
-              ["filesystem" "types"]
-              ["lib" "types"]
-              ["networking" "types"]
-              ["secrets" "types"]
-              ["users" "types"]
-            ]);
-        };
+      std.pick.lib = ["lib" "lib"];
+      std.pick.types = [
+        ["filesystem" "types"]
+        ["fucking hell" "types"]
+      ];
       flake.templates.default = {
         path = ./.;
         description = "apparat";
