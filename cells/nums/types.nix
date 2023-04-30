@@ -3,7 +3,10 @@
 #
 # Sources:
 # - <https://git.thalheim.io/Mic92/stockholm/src/commit/6cb7fb16a1e4b9a70fc4668dd1c9db19a3ea1c5c/lib/types.nix>
-{inputs, ...}: let
+{
+  inputs,
+  cell,
+}: let
   l = inputs.nixpkgs.lib // builtins;
   lowerBoundedInt = min:
     l.mkOptionType {

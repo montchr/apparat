@@ -1,13 +1,12 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  root,
   inputs,
-  ...
+  cell,
 }: let
   inherit (inputs) cells;
-  inherit (root.booleans) tern;
+  inherit (cells.booleans.lib) tern;
+  l = inputs.nixpkgs.lib // builtins;
 
   /*
   testString _pattern_ _subject_

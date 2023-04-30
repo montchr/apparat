@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-_: {
+{
+  inputs,
+  cell,
+}: {
   /*
   Type: mod :: int -> int
 
@@ -12,6 +15,8 @@ _: {
   Convert an integer to a floating-point number.
 
   Type: toFloat :: number -> float
+
+  FIXME: move this to `strings`, rename, and inherit here
   */
   toFloat = x: x + 0.0;
 }

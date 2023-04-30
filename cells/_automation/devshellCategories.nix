@@ -4,7 +4,7 @@
   inputs,
   cell,
 }: let
-  inherit (inputs.cells.datatypes.lib.attrs) enumAttrs;
+  inherit (inputs.cells.attrsets.lib) enumAttrs;
 in
   enumAttrs [
     "general"

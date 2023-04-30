@@ -1,21 +1,11 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  self,
-  super,
-  ...
-}: {
-  flattenAttrs = attrs: l.foldl' (x: y: x // y) {} (l.attrValues attrs);
-
-  /*
-  Convert a list of strings to an attrset where the keys match the values.
-
-  Example:
-    enumAttrs ["foo" "bar"]
-    => {foo = "foo"; bar = "bar";}
-  */
-  enumAttrs = enum: l.genAttrs enum (s: s);
+  inputs,
+  cell,
+}: let
+  l = inputs.nixpkgs.lib // builtins;
+  treesWithValue = import ./lib/treesWithValue.nix {inherit l;};
 
   /*
   Like `treesWithValue`, but with a pre-supplied no-op predicate to test a
@@ -33,7 +23,20 @@
     lib.treesWithEnabledLeaf ["programs" "emacs" "enable"] users
       => [ "foo" ]
   */
-  treesWithEnabledLeaf = super.treesWithValue (_: v: v);
+  treesWithEnabledLeaf = treesWithValue (_: v: v);
+in {
+  inherit treesWithEnabledLeaf treesWithValue;
+
+  flattenAttrs = attrs: l.foldl' (x: y: x // y) {} (l.attrValues attrs);
+
+  /*
+  Convert a list of strings to an attrset where the keys match the values.
+
+  Example:
+    enumAttrs ["foo" "bar"]
+    => {foo = "foo"; bar = "bar";}
+  */
+  enumAttrs = enum: l.genAttrs enum (s: s);
 
   /*
   hasEnabledLeaf :: [String] -> AttrSet -> Bool
@@ -59,6 +62,6 @@
   ```
   */
   hasEnabledLeaf = path: attrs: let
-    trees = self.treesWithEnabledLeaf (path ++ ["enable"]) attrs;
+    trees = treesWithEnabledLeaf (path ++ ["enable"]) attrs;
   in ((l.length trees) >= 1);
 }

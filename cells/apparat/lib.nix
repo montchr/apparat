@@ -1,39 +1,75 @@
 # SPDX-FileCopyrightText: 2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
-
 {
   inputs,
   cell,
 }: let
   inherit (inputs) cells;
-  # inherit (inputs.cells) datatypes filesystem firefox fzf
-  # l = inputs.nixpkgs.lib // builtins;
-  inherit (cells.datatypes.lib) attrs booleans nums strings;
 
+  # TODO: this hurts...
+  attrsets = cells.attrsets.lib;
+  booleans = cells.booleans.lib;
   color = cells.color.lib;
+  firefox = cells.firefox.lib;
+  fzf = cells.fzf.lib;
+  kitty = cells.kitty.lib;
   networking = cells.networking.lib;
+  nums = cells.nums.lib;
+  strings = cells.strings.lib;
+  typography = cells.typography.lib;
+  yabai = cells.yabai.lib;
+  yt-dl = cells.yt-dl.lib;
 
-  datatypes = {
-    inherit attrs booleans nums strings;
+  out = {
     inherit
-      (attrs)
+      attrsets
+      booleans
+      color
+      firefox
+      fzf
+      kitty
+      networking
+      nums
+      strings
+      typography
+      yabai
+      yt-dl
+      ;
+
+    inherit
+      (attrsets)
       enumAttrs
-      flattenAttrs
       hasEnabledLeaf
       treesWithEnabledLeaf
+      treesWithValue
+      flattenAttrs
       ;
+
     inherit
       (booleans)
-      tern
       boolToOnOffString
       boolToYesNoString
+      tern
       ;
+
+    inherit
+      (networking)
+      normalize-ip6-addr
+      uri
+      ;
+
     inherit
       (nums)
       mod
       toFloat
       ;
+
+    inherit
+      (typography)
+      fontWeights
+      fontWeightName
+      ;
+
     inherit
       (strings)
       lowerFirstChar
@@ -45,14 +81,5 @@
       upperFirstChar
       ;
   };
-
-  firefox = cells.firefox.lib;
-  fzf = cells.fzf.lib;
-  kitty = cells.kitty.lib;
 in
-  datatypes
-  // cells.lib.functions
-  // {
-    inherit color firefox fzf kitty networking;
-    inherit (networking) normalize-ip6-addr uri;
-  }
+  cells.lib.functions // out
