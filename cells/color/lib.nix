@@ -1,11 +1,15 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
-  root,
+  inputs,
+  cell,
 }: let
-  inherit (root.strings) maybeApplyPrefix;
+  inherit (inputs.cells.datatypes.lib.strings) maybeApplyPrefix;
+  l = inputs.nixpkgs.lib // builtins;
+  aliases = import ./lib/aliases.nix;
 in {
+  inherit aliases;
+
   /*
   withHexPrefixes _attrs_
   :: (string, string) -> (string, string)

@@ -8,13 +8,13 @@
   inherit (inputs.cells.lib.types) nums secrets;
   inherit
     (cell.types)
-    addr
-    addr4
-    addr6
-    cidr
-    cidr4
-    cidr6
-    hostname
+    cidrAddr6
+    cidrAddr4
+    cidrAddr
+    hostName
+    ipAddr6
+    ipAddr4
+    ipAddr
     label
     ;
   l = inputs.nixpkgs.lib // builtins;
@@ -37,14 +37,14 @@
         default = null;
       };
       addrs = l.mkOption {
-        type = t.listOf (t.either addr t.str);
+        type = t.listOf (t.either ipAddr t.str);
         default =
           l.optional (config.ip4 != null) config.ip4.addr
           ++ l.optional (config.ip6 != null) config.ip6.addr;
       };
       aliases = l.mkOption {
-        # TODO(stockholm): nonEmptyListOf hostname
-        type = t.listOf hostname;
+        # TODO(stockholm): nonEmptyListOf hostName
+        type = t.listOf hostName;
         default = [];
       };
       mac = l.mkOption {
@@ -55,9 +55,9 @@
         type = t.nullOr (t.submodule (ip4: {
           options = {
             addr = l.mkOption {
-              type = addr4;
+              type = ipAddr4;
             };
-            prefix = l.mkOption ({type = cidr4;}
+            prefix = l.mkOption ({type = cidrAddr4;}
               // {
                 # FIXME(dotfield)
                 # retiolum.default = "10.243.0.0/16";
@@ -87,11 +87,11 @@
         type = t.nullOr (t.submodule (ip6: {
           options = {
             addr = l.mkOption {
-              type = addr6;
+              type = ipAddr6;
               apply = normalize-ip6-addr;
             };
             prefix = l.mkOption ({
-                type = cidr6;
+                type = cidrAddr6;
               }
               // {
                 # FIXME(dotfield)
@@ -141,7 +141,7 @@
               type = secrets.wireguard-pubkey;
             };
             subnets = l.mkOption {
-              type = t.listOf cidr;
+              type = t.listOf cidrAddr;
               description = ''
                 wireguard subnets,
                 this defines how routing behaves for hosts that can't reach each other.

@@ -1,18 +1,17 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   inputs,
   cell,
   ...
 }: let
-  inherit (inputs.cells.lib.functions.strings) test;
+  inherit (inputs.cells.datatypes.lib.strings) test;
   l = inputs.nixpkgs.lib // builtins;
   t = l.types;
 in rec {
-  addr = t.either addr4 addr6;
+  ipAddr = t.either ipAddr4 ipAddr6;
 
-  addr4 = l.mkOptionType {
+  ipAddr4 = l.mkOptionType {
     name = "IPv4 address";
     check = let
       IPv4address = let
@@ -24,7 +23,7 @@ in rec {
     merge = l.mergeOneOption;
   };
 
-  addr6 = l.mkOptionType {
+  ipAddr6 = l.mkOptionType {
     name = "IPv6 address";
     check = let
       # TODO(stockholm): check IPv6 address harder
@@ -34,9 +33,9 @@ in rec {
     merge = l.mergeOneOption;
   };
 
-  cidr = t.either cidr4 cidr6;
+  cidrAddr = t.either cidrAddr4 cidrAddr6;
 
-  cidr4 = l.mkOptionType {
+  cidrAddr4 = l.mkOptionType {
     name = "CIDRv4 address";
     check = let
       CIDRv4address = let
@@ -48,7 +47,7 @@ in rec {
     merge = l.mergeOneOption;
   };
 
-  cidr6 = l.mkOptionType {
+  cidrAddr6 = l.mkOptionType {
     name = "CIDRv6 address";
     check = let
       # TODO(stockholm): check IPv6 address harder

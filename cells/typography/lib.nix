@@ -1,6 +1,11 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{l, ...}: let
+{
+  inputs,
+  cell,
+}: let
+  l = inputs.nixpkgs.lib // builtins;
+
   # <https://learn.microsoft.com/en-us/typography/opentype/spec/os2#usweightclass>
   otfWeights = {
     thin = 100;
@@ -17,6 +22,7 @@
   aliases = {
     ultralight = otfWeights.extralight;
     regular = otfWeights.normal;
+    demi = otfWeights.semibold;
     demibold = otfWeights.semibold;
     ultrabold = otfWeights.extrabold;
     heavy = otfWeights.black;

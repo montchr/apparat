@@ -6,8 +6,9 @@
 }: let
   inherit (inputs) haumea;
   l = inputs.nixpkgs.lib // builtins;
-in (haumea.lib.load {
-  src = ./functions;
-  inputs = {inherit l inputs cell;};
-  transformer = haumea.lib.transformers.liftDefault;
-})
+in
+  haumea.lib.load {
+    src = ./functions;
+    inputs = {inherit l inputs cell;};
+    transformer = haumea.lib.transformers.liftDefault;
+  }

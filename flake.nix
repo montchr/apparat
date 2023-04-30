@@ -18,25 +18,11 @@
     nix-colors.follows = "blank";
   };
 
-  outputs = {
-    flake-parts,
-    std,
-    dmerge,
-    ...
-  } @ inputs: let
-    inherit (std) blockTypes;
-    inherit (dmerge) merge chainable chainMerge;
-    l = inputs.nixpkgs.lib // builtins;
-    # Retain cell name in output.
-    pickle = v:
-      l.foldl' (x: y: x // y) {} (l.map
-        (v': {"${l.head v'}" = std.pick inputs.self v';})
-        v);
-  in
+  outputs = {flake-parts, ...} @ inputs:
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
       std.grow.cellsFrom = ./cells;
-      std.grow.cellBlocks = with blockTypes; [
+      std.grow.cellBlocks = with inputs.std.blockTypes; [
         (nixago "cfg")
         (data "data")
         (devshells "devshells")
@@ -48,15 +34,21 @@
         (installables "packages")
         (functions "types")
       ];
-      std.harvest = {
-        devShells = [["_automation" "devshells"]];
-        # packages = [];
-      };
-      std.pick.lib = ["lib" "lib"];
+      std.harvest.devShells = [["_automation" "devshells"]];
+      std.pick.lib = [
+        ["lib" "functions"]
+        ["firefox" "lib"]
+        ["kitty" "lib"]
+        ["yabai" "lib"]
+        ["youtube-dl" "lib"]
+      ];
       std.pick.types = [
         ["filesystem" "types"]
-        ["fucking hell" "types"]
+        ["lib" "types"]
+        ["secrets" "types"]
+        ["users" "types"]
       ];
+      # FIXME: not a template
       flake.templates.default = {
         path = ./.;
         description = "apparat";

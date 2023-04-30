@@ -1,12 +1,14 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
   inputs,
-  ...
+  cell,
 }: let
-  inherit (inputs.cells.lib.functions) colors;
-  inherit (l.generators) mkKeyValueDefault;
+  inherit (inputs) cells nixpkgs;
+  inherit (cells.lib.functions) colors;
+  inherit (nixpkgs.lib) concatStringsSep mapAttrsToList;
+  inherit (nixpkgs.lib.generators) mkKeyValueDefault;
+  makeThemeAttrs' = import ./lib/makeThemeAttrs.nix;
 in rec {
   /*
   Convert a Base16 color scheme set into a string format suitable for setting
@@ -14,8 +16,8 @@ in rec {
 
   Type: makeTheme :: AttrSet -> string
   */
-  makeTheme = args: (l.concatStringsSep ","
-    (l.mapAttrsToList
+  makeTheme = args: (concatStringsSep ","
+    (mapAttrsToList
       (mkKeyValueDefault {} ":")
       (makeThemeAttrs args)));
 
@@ -25,5 +27,5 @@ in rec {
 
   Type: makeThemeAttrs :: AttrSet -> AttrSet
   */
-  makeThemeAttrs = args: colors.withHexPrefixes (import ./__makeThemeAttrs.nix args);
+  makeThemeAttrs = args: colors.withHexPrefixes (makeThemeAttrs' args);
 }

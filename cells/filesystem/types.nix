@@ -4,10 +4,8 @@
   inputs,
   cell,
 }: let
-  inherit (inputs.cells.lib.functions.strings) test;
-  inherit (inputs.cells.networking.modules) host;
+  inherit (inputs.cells.datatypes.lib.strings) test;
   l = inputs.nixpkgs.lib // builtins;
-  t = l.types;
 in rec {
   # POSIX.1‐2017, 3.281 Portable Filename
   filename = l.mkOptionType {
@@ -34,25 +32,5 @@ in rec {
     in
       l.isString x && (x == "/" || (l.length xs > 0 && l.all filename.check xs));
     merge = l.mergeOneOption;
-  };
-
-  # TODO(cdom): consider reworking this if it doesn't fit with our approach
-  fileLocation = t.submodule {
-    options = {
-      # TODO(stockholm): user
-      host = l.mkOption {
-        type = host;
-      };
-      # TODO(stockholm): merge with ssl.privkey.path
-      path = l.mkOption {
-        type = t.either t.path t.str;
-        apply = x:
-          {
-            path = toString x;
-            string = x;
-          }
-          .${l.typeOf x};
-      };
-    };
   };
 }

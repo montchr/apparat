@@ -6,6 +6,8 @@
   super,
   ...
 }: {
+  flattenAttrs = attrs: l.foldl' (x: y: x // y) {} (l.attrValues attrs);
+
   /*
   Convert a list of strings to an attrset where the keys match the values.
 

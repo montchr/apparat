@@ -5,7 +5,7 @@
   cell,
   ...
 }: let
-  inherit (inputs.cells.lib.functions.strings) test;
+  inherit (inputs.cells.datatypes.lib.strings) test;
   l = inputs.nixpkgs.lib // builtins;
 in rec {
   # RFC952, B. Lexical grammar, <hname>

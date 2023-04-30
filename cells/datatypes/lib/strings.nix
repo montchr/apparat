@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   l,
   root,
+  inputs,
   ...
 }: let
+  inherit (inputs) cells;
   inherit (root.booleans) tern;
 
   /*
@@ -30,7 +31,15 @@
   */
   transformFirstChar = f: s: (f (l.substring 0 1 s)) + l.substring 1 (-1) s;
 in {
+  inherit (cells.color.lib) withHexPrefixes;
   inherit testString transformFirstChar;
+
+  /*
+  hexchars :: string[]
+
+  List of characters allowed in a hex string.
+  */
+  hexchars = l.stringToCharacters "0123456789abcdef";
 
   /*
   test _pattern_ _subject_

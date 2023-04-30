@@ -1,20 +1,22 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
-  l,
   inputs,
-  ...
+  cell,
 }: let
-  inherit (inputs.cells) lib;
-  inherit (lib.functions.booleans) boolToOnOffString;
+  inherit (inputs.nixpkgs.lib) concatLines concatMapStrings mapAttrsToList;
+  inherit (datatypes.booleans) boolToOnOffString;
+  inherit (builtins) concatStringsSep head isBool last toString;
+
+  datatypes = inputs.cells.datatypes.lib;
 
   formatValue = v:
-    if l.isBool v
+    if isBool v
     then boolToOnOffString v
-    else l.toString v;
+    else toString v;
 
   toArgsString = args:
-    l.concatStringsSep " " (l.mapAttrsToList
+    concatStringsSep " " (mapAttrsToList
       (k: v: "${k}='${formatValue v}'")
       args);
 
@@ -37,12 +39,12 @@ in {
   /*
   @partial
   */
-  mkRules = l.concatMapStrings (v: mkRule (l.head v) (l.last v));
+  mkRules = concatMapStrings (v: mkRule (head v) (last v));
 
   /*
   @partial
   */
-  mkSignals = l.concatMapStrings mkSignal;
+  mkSignals = concatMapStrings mkSignal;
 
-  toYabaiConfig = opts: l.concatLines (l.mapAttrsToList mkSetting opts);
+  toYabaiConfig = opts: concatLines (mapAttrsToList mkSetting opts);
 }

@@ -13,7 +13,7 @@ Mapping of domain or semantic usages to Base16 color values.
 - <https://github.com/tinted-theming/base17/blob/master/styling.md>
 - a bottomless pit of despair at the end of history...
 */
-_: colors: let
+colors: let
   term = with colors; {
     black = base00;
     brightBlack = base08;

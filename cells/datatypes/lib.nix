@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
+# SPDX-FileCopyrightText: 2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   inputs,
@@ -9,6 +9,6 @@
 in
   haumea.lib.load {
     src = ./lib;
-    inputs = {inherit l inputs cell;};
+    inputs = {inherit inputs cell l;};
     transformer = haumea.lib.transformers.liftDefault;
   }
