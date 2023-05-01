@@ -10,76 +10,91 @@
   attrsets = cells.attrsets.lib;
   booleans = cells.booleans.lib;
   color = cells.color.lib;
+  devshell = cells.devshell.lib;
   firefox = cells.firefox.lib;
   fzf = cells.fzf.lib;
   kitty = cells.kitty.lib;
   networking = cells.networking.lib;
   nums = cells.nums.lib;
+  options = cells.options.lib;
   strings = cells.strings.lib;
+  systems = cells.systems.lib;
   typography = cells.typography.lib;
+  users = cells.users.lib;
   yabai = cells.yabai.lib;
   yt-dl = cells.yt-dl.lib;
+in {
+  inherit
+    attrsets
+    booleans
+    color
+    devshell
+    firefox
+    fzf
+    kitty
+    networking
+    nums
+    options
+    strings
+    systems
+    typography
+    users
+    yabai
+    yt-dl
+    ;
 
-  out = {
-    inherit
-      attrsets
-      booleans
-      color
-      firefox
-      fzf
-      kitty
-      networking
-      nums
-      strings
-      typography
-      yabai
-      yt-dl
-      ;
+  inherit
+    (attrsets)
+    enumAttrs
+    hasEnabledLeaf
+    treesWithEnabledLeaf
+    treesWithValue
+    flattenAttrs
+    ;
 
-    inherit
-      (attrsets)
-      enumAttrs
-      hasEnabledLeaf
-      treesWithEnabledLeaf
-      treesWithValue
-      flattenAttrs
-      ;
+  inherit
+    (booleans)
+    boolToOnOffString
+    boolToYesNoString
+    tern
+    ;
 
-    inherit
-      (booleans)
-      boolToOnOffString
-      boolToYesNoString
-      tern
-      ;
+  inherit
+    (networking)
+    normalize-ip6-addr
+    uri
+    ;
 
-    inherit
-      (networking)
-      normalize-ip6-addr
-      uri
-      ;
+  inherit
+    (nums)
+    genId
+    genId31
+    genId32
+    mod
+    toFloat
+    ;
 
-    inherit
-      (nums)
-      mod
-      toFloat
-      ;
+  inherit
+    (options)
+    mkOpt
+    mkOpt'
+    mkBoolOpt
+    ;
 
-    inherit
-      (typography)
-      fontWeights
-      fontWeightName
-      ;
+  inherit
+    (typography)
+    fontWeights
+    fontWeightName
+    ;
 
-    inherit
-      (strings)
-      lowerFirstChar
-      maybeApplyPrefix
-      test
-      testString
-      transformFirstChar
-      trim
-      upperFirstChar
-      ;
-  };
-in
-  cells.lib.functions // out
+  inherit
+    (strings)
+    lowerFirstChar
+    maybeApplyPrefix
+    test
+    testString
+    transformFirstChar
+    trim
+    upperFirstChar
+    ;
+}

@@ -35,19 +35,8 @@
         (functions "types")
       ];
       std.harvest.devShells = [["_automation" "devshells"]];
-      std.pick.lib = [
-        ["lib" "functions"]
-        ["firefox" "lib"]
-        ["kitty" "lib"]
-        ["yabai" "lib"]
-        ["youtube-dl" "lib"]
-      ];
-      std.pick.types = [
-        ["filesystem" "types"]
-        ["lib" "types"]
-        ["secrets" "types"]
-        ["users" "types"]
-      ];
+      std.pick.lib = ["apparat" "lib"];
+      std.pick.types = ["apparat" "types"];
       # FIXME: not a template
       flake.templates.default = {
         path = ./.;

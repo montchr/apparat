@@ -5,7 +5,7 @@
   cell,
 }: let
   inherit (inputs.cells) lib filesystem secrets;
-  inherit (lib.functions.ids) genid_uint31;
+  inherit (lib.functions.ids) genId31;
   inherit (filesystem.types) absolute-pathname;
   inherit (secrets.types) pgp-pubkey ssh-pubkey;
   inherit (cell.types) username;
@@ -45,8 +45,8 @@ in
       };
       uid = l.mkOption {
         type = t.int;
-        default = genid_uint31 config.name;
-        defaultText = "genid_uint31 ‹name›";
+        default = genId31 config.name;
+        defaultText = "genId31 ‹name›";
       };
     };
   })

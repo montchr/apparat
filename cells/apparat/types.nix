@@ -1,14 +1,11 @@
 # SPDX-FileCopyrightText: 2023 Chris Montgomery <chris@cdom.io>
-#
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   inputs,
   cell,
 }: let
   inherit (inputs) cells;
-  # inherit (inputs.cells) datatypes filesystem firefox fzf
-  # l = inputs.nixpkgs.lib // builtins;
-  # inherit (cells.datatypes.lib) attrs booleans nums strings;
+
   filesystem = cells.filesystem.types;
   networking = cells.networking.types;
   nums = cells.nums.types;

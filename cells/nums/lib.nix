@@ -3,7 +3,30 @@
 {
   inputs,
   cell,
-}: {
+}: let
+  genId = import ./lib/genId.nix {inherit inputs cell;};
+in {
+  inherit genId;
+
+  /*
+  genId31 :: string -> uint31
+
+  Generate an 31-bit unsigned integer from a string.
+
+  TODO: Provide explanation, especially for the "magic" number.
+  TODO: Example use case.
+  */
+  genId31 = x: ((cell.genId32 x) + 16777216) / 2;
+
+  /*
+  genId32 :: string -> uint32
+
+  Generate a 32-bit unsigned integer from a string.
+
+  Alias for `genId`.
+  */
+  genId32 = genId;
+
   /*
   Type: mod :: int -> int
 

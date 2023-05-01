@@ -2,34 +2,31 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Source: <https://git.thalheim.io/Mic92/stockholm/src/commit/0b2952f4ed9572521f7c4a21904943ac33c602b0/lib/genid.nix>
 {
-  l,
-  root,
-  ...
+  inputs,
+  cell,
 }: let
-  inherit (root.constants) hexchars;
-  inherit (root.nums) mod;
+  inherit (inputs.cells.strings.lib) hexchars;
+  inherit (cell.lib) mod;
+  l = inputs.nixpkgs.lib // builtins;
 
   /*
-  genid
-  :: str -> uint32
+  genId :: str -> uint32
 
-  Generate an ID larger than the UID of `nobody` and the GID of `nogroup`.
+  Generate a numeric ID from an input string, where the result is larger than
+  the UID of `nobody` and the GID of `nogroup`.
 
   ## References
-
 
   See <nixos/modules/misc/ids.nix> and some spare for stuff like lxd.
 
   ## Context
 
-  id = genid s = (hash s + min) % max
-  min <= genid s < max
+  id = genId s = (hash s + min) % max min <= genId s < max
 
-  min = 2^24 =   16777216 = 0x001000000
-  max = 2^32 = 4294967296 = 0x100000000
+  min = 2^24 =   16777216 = 0x001000000 max = 2^32 = 4294967296 = 0x100000000
 
   */
-  genid = s: sum16 (addmod16_16777216 (hash s));
+  genId = s: sum16 (addmod16_16777216 (hash s));
 
   /*
   Type: hash :: str -> list8 uint4
@@ -65,4 +62,4 @@
     })
     hexchars);
 in
-  genid
+  genId
