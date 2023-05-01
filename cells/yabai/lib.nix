@@ -5,10 +5,8 @@
   cell,
 }: let
   inherit (inputs.nixpkgs.lib) concatLines concatMapStrings mapAttrsToList;
-  inherit (datatypes.booleans) boolToOnOffString;
+  inherit (inputs.cells.booleans.lib) boolToOnOffString;
   inherit (builtins) concatStringsSep head isBool last toString;
-
-  datatypes = inputs.cells.datatypes.lib;
 
   formatValue = v:
     if isBool v

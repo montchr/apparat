@@ -5,12 +5,11 @@
   cell,
 }: let
   inherit (inputs) nixpkgs;
-  inherit (datatypes.booleans) boolToYesNo;
-  inherit (datatypes.colors) withHexPrefixes;
+  inherit (inputs.cells) booleans color;
+  inherit (booleans.lib) boolToYesNo;
+  inherit (color.lib) withHexPrefixes;
   inherit (nixpkgs.lib.generators) mkKeyValueDefault toKeyValue;
   inherit (builtins) isBool;
-
-  datatypes = inputs.cells.datatypes.lib;
 
   codepoints = import ./lib/codepoints.nix {inherit (nixpkgs) lib;};
   makeThemeAttrs' = import ./lib/makeThemeAttrs.nix;

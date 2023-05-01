@@ -4,7 +4,7 @@
   inputs,
   cell,
 }: let
-  inherit (inputs.cells.datatypes.lib.strings) maybeApplyPrefix;
+  inherit (inputs.cells.strings.lib) maybeApplyPrefix;
   l = inputs.nixpkgs.lib // builtins;
   aliases = import ./lib/aliases.nix;
 in {

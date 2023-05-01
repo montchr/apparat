@@ -4,7 +4,7 @@
   inputs,
   cell,
 }: let
-  inherit (inputs.cells.datatypes.lib.strings) test;
+  inherit (inputs.cells.strings.lib) test;
   l = inputs.nixpkgs.lib // builtins;
 in rec {
   # POSIX.1‐2017, 3.281 Portable Filename
