@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2023 Chris Montgomery <chris@cdom.io>
+# SPDX-License-Identifier: GPL-3.0-or-later
+{
+  inputs,
+  cell,
+}: let
+  inherit (inputs) haumea;
+  l = inputs.nixpkgs.lib // builtins;
+
+  hasEnabledLeaf = import ./lib/hasEnabledLeaf.nix {inherit l treesWithEnabledLeaf;};
+
+  treesWithValue = import ./lib/treesWithValue.nix {inherit l;};
+
+  /*
+  Like `treesWithValue`, but with a pre-supplied no-op predicate to test a
+  boolean value only.
+
+  Type: treesWithEnabledLeaf :: [String] -> AttrSet -> [String]
+
+  Example:
+    let
+      users = {
+        foo = { programs.emacs.enable = true; };
+        bar = { programs.emacs.enable = false; };
+      };
+    in
+    lib.treesWithEnabledLeaf ["programs" "emacs" "enable"] users
+      => [ "foo" ]
+  */
+  treesWithEnabledLeaf = treesWithValue (_: v: v);
+in {
+  inherit hasEnabledLeaf treesWithEnabledLeaf treesWithValue;
+
+  rake = src: (haumea.lib.load {
+    inherit src;
+    loader = haumea.lib.loaders.path;
+  });
+
+  rakeImport = src: (haumea.lib.load {
+    inherit src;
+    loader = haumea.lib.loaders.verbatim;
+  });
+}

@@ -19,6 +19,7 @@
   options = cells.options.lib;
   strings = cells.strings.lib;
   systems = cells.systems.lib;
+  tree = cells.tree.lib;
   typography = cells.typography.lib;
   users = cells.users.lib;
   yabai = cells.yabai.lib;
@@ -37,6 +38,7 @@ in {
     options
     strings
     systems
+    tree
     typography
     users
     yabai
@@ -46,9 +48,6 @@ in {
   inherit
     (attrsets)
     enumAttrs
-    hasEnabledLeaf
-    treesWithEnabledLeaf
-    treesWithValue
     flattenAttrs
     ;
 
@@ -79,6 +78,14 @@ in {
     mkOpt
     mkOpt'
     mkBoolOpt
+    ;
+
+  inherit
+    (tree)
+    hasEnabledLeaf
+    rake
+    treesWithEnabledLeaf
+    treesWithValue
     ;
 
   inherit
