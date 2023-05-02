@@ -82,6 +82,7 @@ in {
 
   inherit
     (tree)
+    flatten
     hasEnabledLeaf
     rake
     treesWithEnabledLeaf

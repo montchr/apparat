@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2023 Chris Montgomery <chris@cdom.io>
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Copyright (C) 2019-2022 Divnix and the Digga contributors
+# SPDX-License-Identifier: GPL-3.0-or-later AND MIT
 {
   inputs,
   cell,
@@ -8,6 +9,8 @@
   l = inputs.nixpkgs.lib // builtins;
 
   hasEnabledLeaf = import ./lib/hasEnabledLeaf.nix {inherit l treesWithEnabledLeaf;};
+
+  flatten = import ./lib/flatten.nix;
 
   treesWithValue = import ./lib/treesWithValue.nix {inherit l;};
 
@@ -29,7 +32,7 @@
   */
   treesWithEnabledLeaf = treesWithValue (_: v: v);
 in {
-  inherit hasEnabledLeaf treesWithEnabledLeaf treesWithValue;
+  inherit flatten hasEnabledLeaf treesWithEnabledLeaf treesWithValue;
 
   rake = src: (haumea.lib.load {
     inherit src;
