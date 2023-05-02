@@ -3,26 +3,28 @@
 {
   description = "apparat";
 
+  ##: core
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  inputs.flake-parts.url = "github:hercules-ci/flake-parts";
   inputs.std.url = "github:divnix/std";
-  inputs.std.inputs.nixpkgs.follows = "nixpkgs";
-  inputs.dmerge.url = "github:divnix/dmerge";
   inputs.haumea.url = "github:nix-community/haumea";
+
+  ##: deduped inputs
+  inputs.std.inputs.nixpkgs.follows = "nixpkgs";
   inputs.haumea.inputs.nixpkgs.follows = "nixpkgs";
 
+  ##: consumer placeholder inputs
   inputs.blank.url = "github:divnix/blank";
+  inputs.nix-colors.follows = "blank";
 
-  ##: Placeholder Inputs
-  inputs = {
-    nix-colors.follows = "blank";
-  };
-
-  outputs = {flake-parts, ...} @ inputs:
-    flake-parts.lib.mkFlake {inherit inputs;} {
-      systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
-      std.grow.cellsFrom = ./cells;
-      std.grow.cellBlocks = with inputs.std.blockTypes; [
+  outputs = {
+    std,
+    self,
+    ...
+  } @ inputs:
+    std.growOn {
+      inherit inputs;
+      cellsFrom = ./cells;
+      cellBlocks = with std.blockTypes; [
         (nixago "cfg")
         (data "data")
         (devshells "devshells")
@@ -34,15 +36,11 @@
         (installables "packages")
         (functions "types")
       ];
-      std.harvest.devShells = [["_automation" "devshells"]];
-      std.pick.lib = ["apparat" "lib"];
-      std.pick.types = ["apparat" "types"];
-      # FIXME: not a template
-      flake.templates.default = {
-        path = ./.;
-        description = "apparat";
-      };
-      imports = [inputs.std.flakeModule];
+    }
+    {
+      devShells = std.harvest self [["_automation" "devshells"]];
+      lib = std.pick self ["apparat" "lib"];
+      types = std.pick self ["apparat" "types"];
     };
 
   nixConfig = {
