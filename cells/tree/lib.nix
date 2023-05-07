@@ -32,7 +32,11 @@
   */
   treesWithEnabledLeaf = treesWithValue (_: v: v);
 in {
-  inherit flatten hasEnabledLeaf treesWithEnabledLeaf treesWithValue;
+  inherit hasEnabledLeaf treesWithEnabledLeaf treesWithValue;
+
+  # FIXME: reversed for backcompat
+  flatten = flatten {};
+  flattenWithSep = flatten;
 
   rake = src: (haumea.lib.load {
     inherit src;

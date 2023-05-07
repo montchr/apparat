@@ -22,9 +22,9 @@ Example output:
 ```
 *
 */
-tree: let
+{sep ? "/"}: tree: let
   op = sum: path: val: let
-    pathStr = builtins.concatStringsSep "/" path;
+    pathStr = builtins.concatStringsSep sep path;
   in
     if builtins.isPath val
     then
