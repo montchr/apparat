@@ -3,6 +3,17 @@
 {
   inputs,
   cell,
-}: {
-  inherit (inputs.cells.nums.lib) genId;
+}: let
+  inherit (inputs.cells.systems.lib) isDarwin;
+in {
+  /*
+  homePrefix _system_
+  :: string -> string
+
+  Get the standard user home directory prefix for a given system.
+  */
+  homePrefix = system:
+    if (isDarwin system)
+    then "/Users"
+    else "/home";
 }
