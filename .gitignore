@@ -89,6 +89,12 @@ Icon
 
 # NOTE: DO NOT EDIT NEXT LINE
 # nixago: ignore-linked-files
+/lefthook.yml
+/.commitlintrc.json
+/statix.toml
+/.prettierrc.json
+/.editorconfig
+/treefmt.toml
 .editorconfig
 statix.toml
 treefmt.lint-fix.toml
