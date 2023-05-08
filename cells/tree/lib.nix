@@ -32,11 +32,12 @@
   */
   treesWithEnabledLeaf = treesWithValue (_: v: v);
 in {
-  inherit hasEnabledLeaf treesWithEnabledLeaf treesWithValue;
+  inherit flatten hasEnabledLeaf treesWithEnabledLeaf treesWithValue;
 
-  # FIXME: reversed for backcompat
-  flatten = flatten {};
-  flattenWithSep = flatten;
+  /*
+  Like the non-prime `flatten`, but specifying a slash as separator.
+  */
+  flatten' = flatten "/";
 
   rake = src: (haumea.lib.load {
     inherit src;

@@ -48,7 +48,7 @@ in {
   inherit
     (attrsets)
     enumAttrs
-    flattenAttrs
+    lift
     ;
 
   inherit
@@ -82,13 +82,13 @@ in {
 
   inherit
     (tree)
-    flatten
-    flattenWithSep
     hasEnabledLeaf
     rake
     treesWithEnabledLeaf
     treesWithValue
     ;
+  flattenTree = tree.flatten';
+  flattenTreeSep = tree.flatten;
 
   inherit
     (typography)
