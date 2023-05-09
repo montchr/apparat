@@ -4,12 +4,56 @@
   inputs,
   cell,
 }: let
+  inherit (inputs.cells) attrsets;
   l = inputs.nixpkgs.lib // builtins;
-  paths = import ./lib/paths.nix;
-in {
-  inherit paths;
 
-  toUserPrefLine = k: v: "user_pref(\"${k}\", ${l.toJSON v});\n";
+  paths = import ./lib/paths.nix;
+  userPrefValue = import ./lib/userPrefValue.nix;
+
+  /*
+  Generate a line to set a Firefox user preference.
+
+  Types: String -> T -> String
+
+  ## Example
+
+  ```
+  toUserPrefLine "userChrome.browser.proton.enabled" true
+  => "user_pref(\"userChrome.browser.proton.enabled\", true);\n"
+  ```
+  */
+  toUserPrefLine = n: v: ''
+    user_pref("${n}", ${userPrefValue v});
+  '';
+in {
+  inherit paths toUserPrefLine userPrefValue;
+
+  /*
+  Generate lines setting Firefox user preferences from an attrset
+  whose shape corresponds to user preferences namespaces.
+
+  Types: { ${name} :: T, ... } -> String
+
+  ## Example
+
+  ```
+  mkUserPrefLines {
+    userChrome.browser = {
+      proton.enabled = true;
+      contentblocking.category = "strict";
+    };
+    layout.css.prefers-color-scheme.content-override = 2;
+  }
+  => ''
+    user_pref("layout.css.prefers-color-scheme.content-override", 2);
+    user_pref("userChrome.browser.contentblocking.category", "strict");
+    user_pref("userChrome.browser.proton.enabled", true);
+  ''
+  ```
+  */
+  mkUserPrefLines = attrs: (l.concatStrings
+    (l.mapAttrsToList toUserPrefLine
+      (attrsets.lib.flatten "." attrs)));
 
   evalSettings = {
     modules,
