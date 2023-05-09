@@ -32,22 +32,13 @@ flatten "/" {
 }
 => { "a/b/c" = <path>; }
 ```
-
-Output:
-
-```
-```
 */
 sep: tree: let
-  inherit (builtins) attrNames concatStringsSep foldl' isAttrs isPath;
-
+  inherit (builtins) attrNames concatStringsSep foldl' isAttrs;
   op = acc: cur: val:
-    if isPath val
-    then (acc // {"${concatStringsSep sep cur}" = val;})
-    else if isAttrs val
+    if isAttrs val
     then (recurse acc cur val)
-    else acc;
-
+    else (acc // {"${concatStringsSep sep cur}" = val;});
   recurse = acc: cur: val:
     foldl' (acc': key: op acc' (cur ++ [key]) val.${key})
     acc (attrNames val);
