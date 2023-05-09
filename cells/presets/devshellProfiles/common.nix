@@ -4,16 +4,18 @@
   inputs,
   cell,
 }: let
-  inherit (inputs.cells) presets;
+  inherit (inputs.cells) apparat;
   inherit (inputs) nixpkgs;
+  inherit (cell) cfg;
   l = inputs.nixpkgs.lib // builtins;
+  cats = apparat.devshellCategories;
 in
   _: {
     nixago = [
-      (presets.cfg.editorconfig {})
-      (presets.cfg.prettier {})
-      (presets.cfg.treefmt {})
-      (presets.cfg.statix {})
+      (cfg.editorconfig {})
+      (cfg.prettier {})
+      (cfg.treefmt {})
+      (cfg.statix {})
     ];
     packages = [
       nixpkgs.deadnix
@@ -24,7 +26,7 @@ in
       {
         name = "fmt";
         help = "apply formatting fixes to files (default: all project files)";
-        category = "formatters";
+        category = cats.maintenance;
         command = ''
           ${nixpkgs.treefmt}/bin/treefmt --no-cache -- $@
         '';

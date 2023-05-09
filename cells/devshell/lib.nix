@@ -4,11 +4,23 @@
   inputs,
   cell,
 }: let
+  descWithHomepage = package: with package.meta; "${description} :: <${homepage}>";
   withCategory = category: (attrs: (attrs // {inherit category;}));
 in {
-  inherit withCategory;
+  inherit withCategory descWithHomepage;
+
+  cmd = package: category: {
+    inherit category package;
+    help = descWithHomepage package;
+  };
+
+  cmd' = name: package: category: {
+    inherit name package category;
+    help = descWithHomepage package;
+  };
+
   inCategory = category: builtins.map (withCategory category);
+
   pkg = package: {inherit package;};
-  pkgAlias = name: package: {inherit name package;};
-  cmd = package: withCategory {inherit package;};
+  pkg' = name: package: {inherit name package;};
 }

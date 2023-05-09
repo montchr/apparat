@@ -7,7 +7,5 @@
   inherit (inputs) nixpkgs;
 in
   _: {
-    packages = [
-      nixpkgs.gh #     <https://cli.github.com/>
-    ];
+    packages = [nixpkgs.gh];
   }

@@ -5,14 +5,15 @@
   cell,
 }: let
   inherit (inputs) nixpkgs std;
-  inherit (inputs.cells) presets;
+  inherit (inputs.cells) apparat devshell presets;
+  inherit (devshell.lib) cmd cmd';
+
   l = inputs.nixpkgs.lib // builtins;
-  name = "apparat";
-  cats = cell.devshellCategories;
+  cats = apparat.devshellCategories;
 in
   l.mapAttrs (_: std.lib.dev.mkShell) {
     default = {...}: {
-      inherit name;
+      name = "apparat";
       imports = [
         presets.devshellProfiles.common
         presets.devshellProfiles.github
@@ -26,14 +27,8 @@ in
       ];
       packages = [];
       commands = [
-        {
-          package = nixpkgs.reuse;
-          category = cats.legal;
-        }
-        {
-          package = nixpkgs.just;
-          category = cats.general;
-        }
+        (cmd nixpkgs.just cats.general)
+        (cmd' "inspect-lock" nixpkgs.nix-melt cats.maintenance)
       ];
     };
   }

@@ -6,8 +6,12 @@
 }: let
   inherit (inputs.cells.attrsets.lib) enumAttrs;
 in
-  enumAttrs [
-    "general"
+  (enumAttrs [
     "legal"
     "maintenance"
-  ]
+  ])
+  // {
+    # FIXME: default upstream category compat
+    #        "general" by itself results in juxtapositional redundancy
+    general = "general commands";
+  }

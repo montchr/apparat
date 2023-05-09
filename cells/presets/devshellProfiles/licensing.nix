@@ -5,9 +5,13 @@
   cell,
 }: let
   inherit (inputs) nixpkgs;
+  inherit (inputs.cells) apparat devshell;
+  inherit (devshell.lib) cmd;
+  cats = apparat.devshellCategories;
 in
   _: {
-    packages = [
-      nixpkgs.reuse # <https://github.com/fsfe/reuse-tool>
+    packages = [nixpkgs.reuse];
+    commands = [
+      (cmd nixpkgs.reuse cats.legal)
     ];
   }
