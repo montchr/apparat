@@ -6,6 +6,26 @@
 }: let
   l = inputs.nixpkgs.lib // builtins;
 in {
+  /*
+  Creates an Option attribute set for a boolean value option, enabled by default.
+
+  Equivalent to `nixpkgs.lib.mkEnableOption`, but with a default value of `true`.
+
+  ## Types
+
+  String -> Option
+
+  TODO: `Option` not a proposed type: <https://typednix.dev/specification/types.html>
+  */
+  mkDisableOption = name:
+    l.mkEnableOption (
+      (l.mdDoc name)
+      // {
+        default = true;
+        example = false;
+      }
+    );
+
   mkOpt = type: default: l.mkOption {inherit type default;};
 
   mkOpt' = type: default: description:

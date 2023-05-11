@@ -75,6 +75,7 @@ in {
 
   inherit
     (options)
+    mkDisableOption
     mkOpt
     mkOpt'
     mkBoolOpt
