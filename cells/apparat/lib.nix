@@ -100,6 +100,7 @@ in {
     (strings)
     lowerFirstChar
     maybeApplyPrefix
+    quote
     test
     testString
     transformFirstChar

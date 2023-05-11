@@ -41,6 +41,36 @@ in {
   hexchars = l.stringToCharacters "0123456789abcdef";
 
   /*
+  Wrap a value in double quotes without escaping, coercing the value to a string
+  if necessary.
+
+  TODO: make sure this isn't *dangerous*?
+
+  Type: (String|Int|Float|Path|Bool) -> String
+
+  ## Examples
+
+  Note that in these examples, the literal `\` character would NOT appear in the
+  final output within a multi-line string, but is shown here for clarity.
+
+  FIXME: unverified -- ai-generated
+
+  ```
+  quote "foo"
+  => "\"foo\""
+  quote "Times New Roman"
+  => "\"Times New Roman\""
+  quote 42
+  => "\"42\""
+  quote true
+  => "\"true\""
+  quote false
+  => "\"false\""
+  ```
+  */
+  quote = s: ''"${l.toString s}"'';
+
+  /*
   test _pattern_ _subject_
   :: string -> any -> bool
 
