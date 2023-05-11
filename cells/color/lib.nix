@@ -11,23 +11,28 @@ in {
   inherit aliases;
 
   /*
-  withHexPrefixes _attrs_
-  :: (string, string) -> (string, string)
-  @partial
+  Prefix each value in an attrset of strings with a hashmark character to
+  represent a set of color values.
 
-  Prefix each value in an attrset of strings with a hashmark to represent a set
-  of color values.
+  TODO: validate against regex
+
+  Type: { $[name} :: String } -> { $[name} :: String }
+
+  @partial
   */
   withHexPrefixes = l.mapAttrs (_: maybeApplyPrefix "#");
 
   /*
-  reversePolarity _schemeType_
-
   Given a color scheme polarity (light|dark), return the opposite polarity.
 
-  Example:
-    reversePolarity "light"
-    => "dark"
+  Type: String -> String
+
+  ## Examples
+
+  ```
+  reversePolarity "light"
+  => "dark"
+  ```
   */
   reversePolarity = type:
     if ("dark" == type)
