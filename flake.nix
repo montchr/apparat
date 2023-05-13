@@ -31,6 +31,7 @@
         (data "devshellCategories")
         (functions "devshellProfiles")
         (functions "functions")
+        (functions "homeModules")
         (functions "lib")
         (functions "modules")
         (installables "packages")
@@ -39,6 +40,7 @@
     }
     {
       devShells = std.harvest self [["_automation" "devshells"]];
+      homeManagerModules = std.pick self ["apparat" "homeModules"];
       lib = std.pick self ["apparat" "lib"];
       types = std.pick self ["apparat" "types"];
     };
