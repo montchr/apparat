@@ -1,17 +1,14 @@
 # SPDX-FileCopyrightText: 2023 Chris Montgomery <chris@cdom.io>
 # SPDX-FileCopyrightText: 2021-2023 Gabriel Fontes <hi@m7.rs>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{hexColorType}: {
+{
   lib,
-  config,
-  ...
-}: let
+  hexColorType,
+}: {config, ...}: let
   inherit (builtins) substring;
   inherit (lib) literalExpression mkOption types;
-
-  cfg = config.colorScheme;
 in {
-  options.colorScheme = {
+  options = {
     slug = mkOption {
       type = types.str;
       example = "awesome-scheme";
@@ -81,7 +78,7 @@ in {
       '';
     };
   };
-  config.colorScheme = {
+  config = {
     kind =
       if substring 0 1 cfg.colors.base00 < "5"
       then "dark"

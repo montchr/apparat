@@ -5,7 +5,10 @@
   cell,
 }: let
   inherit (cell) types;
-  colorScheme = import ./modules/colorScheme.nix {inherit (types) hexColorType;};
+  colorScheme = import ./modules/colorScheme.nix {
+    inherit (inputs.nixpkgs) lib;
+    inherit (types) hexColorType;
+  };
 in {
   inherit colorScheme;
 }
