@@ -3,7 +3,7 @@
 #
 # NOTE: Duplicate values are intentional.
 # Ref: <https://github.com/tinted-theming/base16-fzf/blob/0b01bc99b9a15b16cf194241e4b288eb4c511a21/templates/default.mustache>
-{colors, ...}:
+{colors}:
 with colors; {
   "bg" = base00;
   "bg+" = base01;

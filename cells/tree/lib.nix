@@ -18,7 +18,7 @@
   Like `treesWithValue`, but with a pre-supplied no-op predicate to test a
   boolean value only.
 
-  Type: treesWithEnabledLeaf :: [String] -> AttrSet -> [String]
+  Type: [String] -> { ${name} :: T } -> [String]
 
   Example:
     let

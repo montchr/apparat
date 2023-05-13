@@ -25,14 +25,15 @@ in {
   Reshape a Base16 color scheme into attrs of hex color strings describing a
   kitty theme.
 
-  Type: makeThemeAttrs :: AttrSet -> AttrSet
+  Type: { ${base} :: String } -> { ${base} :: String }
   */
-  makeThemeAttrs = args: withHexPrefixes (makeThemeAttrs' args);
+  makeThemeAttrs = colors: withHexPrefixes (makeThemeAttrs' {inherit colors;});
 
   /*
   Generate a kitty configuration string from an attrset.
 
-  Type: makeConf :: AttrSet -> string
+  Type: { ${name} :: T } -> String
+
   @partial
   */
   makeConf = toKeyValue {

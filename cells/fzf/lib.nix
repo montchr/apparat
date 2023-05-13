@@ -4,28 +4,26 @@
   inputs,
   cell,
 }: let
-  inherit (inputs) cells nixpkgs;
-  inherit (cells.lib.functions) colors;
-  inherit (nixpkgs.lib) concatStringsSep mapAttrsToList;
-  inherit (nixpkgs.lib.generators) mkKeyValueDefault;
+  inherit (inputs.cells.colors.lib) withHexPrefixes;
+  l = inputs.nixpkgs.lib // builtins;
   makeThemeAttrs' = import ./lib/makeThemeAttrs.nix;
 in rec {
   /*
   Convert a Base16 color scheme set into a string format suitable for setting
   fzf's `--color` option.
 
-  Type: makeTheme :: AttrSet -> string
+  Type: { ${base} :: String } -> String
   */
-  makeTheme = args: (concatStringsSep ","
-    (mapAttrsToList
-      (mkKeyValueDefault {} ":")
-      (makeThemeAttrs args)));
+  makeTheme = colors: (l.concatStringsSep ","
+    (l.mapAttrsToList
+      (l.mkKeyValueDefault {} ":")
+      (makeThemeAttrs colors)));
 
   /*
   Reshape a Base16 color scheme into attrs of hex color strings describing a
   fzf theme.
 
-  Type: makeThemeAttrs :: AttrSet -> AttrSet
+  Type: { ${base} :: String } -> { ${base} :: String }
   */
-  makeThemeAttrs = args: colors.withHexPrefixes (makeThemeAttrs' args);
+  makeThemeAttrs = colors: withHexPrefixes (makeThemeAttrs' {inherit colors;});
 }
