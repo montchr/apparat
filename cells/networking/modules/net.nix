@@ -4,8 +4,8 @@
   inputs,
   cell,
 }: let
-  inherit (cell) normalize-ip6-addr;
-  inherit (inputs.cells.lib.types) nums secrets;
+  inherit (inputs.cells) nums secrets;
+  inherit (cell.lib) normalize-ip6-addr;
   inherit
     (cell.types)
     cidrAddr6
@@ -68,7 +68,7 @@
                 default = "${ip4.config.addr}/32";
               });
             prefixLength = l.mkOption ({
-                type = nums.uint;
+                type = nums.types.uint;
               }
               // {
                 # FIXME(dotfield)
@@ -103,7 +103,7 @@
                 default = "${ip6.config.addr}/128";
               });
             prefixLength = l.mkOption ({
-                type = nums.uint;
+                type = nums.types.uint;
               }
               // {
                 # FIXME(dotfield)
@@ -138,7 +138,7 @@
               default = 51820;
             };
             pubkey = l.mkOption {
-              type = secrets.wireguard-pubkey;
+              type = secrets.types.wireguard-pubkey;
             };
             subnets = l.mkOption {
               type = t.listOf cidrAddr;
