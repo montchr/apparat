@@ -7,7 +7,7 @@
   ...
 }: let
   inherit (builtins) substring;
-  inherit (lib) literalExpression mkIf mkOption types;
+  inherit (lib) literalExpression mkOption types;
 
   cfg = config.colorScheme;
 in {
@@ -82,10 +82,9 @@ in {
     };
   };
   config.colorScheme = {
-    kind = mkIf (cfg.kind != null) (
+    kind =
       if substring 0 1 cfg.colors.base00 < "5"
       then "dark"
-      else "light"
-    );
+      else "light";
   };
 }
