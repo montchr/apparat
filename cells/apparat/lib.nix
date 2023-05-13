@@ -98,6 +98,11 @@ in {
     ;
 
   inherit
+    (users)
+    homePrefix
+    ;
+
+  inherit
     (strings)
     lowerFirstChar
     maybeApplyPrefix

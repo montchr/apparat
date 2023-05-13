@@ -7,10 +7,9 @@
   inherit (inputs.cells.systems.lib) isDarwin;
 in {
   /*
-  homePrefix _system_
-  :: string -> string
-
   Get the standard user home directory prefix for a given system.
+
+  Type: String -> String
   */
   homePrefix = system:
     if (isDarwin system)
