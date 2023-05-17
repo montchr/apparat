@@ -67,6 +67,7 @@ in {
           _module.args =
             extraArgs
             // {
+              inherit (inputs.nixpkgs) lib;
               inherit theme;
             };
           _module.freeformType = with l.types;
