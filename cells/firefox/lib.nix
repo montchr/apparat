@@ -58,14 +58,17 @@ in {
   evalSettings = {
     modules,
     theme,
-    hmConfig ? null,
-    osConfig ? null,
+    extraArgs ? {},
   }:
     l.evalModules {
       modules =
         modules
         ++ (l.singleton {
-          _module.args = {inherit hmConfig osConfig theme;};
+          _module.args =
+            extraArgs
+            // {
+              inherit theme;
+            };
           _module.freeformType = with l.types;
             lazyAttrsOf (oneOf [bool int str]);
         });
