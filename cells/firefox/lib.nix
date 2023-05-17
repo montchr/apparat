@@ -7,7 +7,9 @@
   inherit (inputs.cells) attrsets;
   l = inputs.nixpkgs.lib // builtins;
 
+  # FIXME: update name to indicate it depends on hostPlatform
   paths = import ./lib/paths.nix;
+
   userPrefValue = import ./lib/userPrefValue.nix;
 
   /*
@@ -31,6 +33,8 @@ in {
   /*
   Generate lines setting Firefox user preferences from an attrset
   whose shape corresponds to user preferences namespaces.
+
+  FIXME: many Lepton settings' structure do not work as attrs
 
   Types: { ${name} :: T, ... } -> String
 

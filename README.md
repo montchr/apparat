@@ -13,8 +13,9 @@ The Seadome standard library and toolkit is:
 
 ## Goals
 
-- Distributable across many projects
+- Distributable across many projects with minimal overhead
 - Opinionated enough to be useful, and nothing more
+- Minimize "private" functions, favoring exposition of atomic internals
 - Extensibile without the need for overrides
 - Stability over experimentation
 
