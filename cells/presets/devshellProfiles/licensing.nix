@@ -6,12 +6,12 @@
 }: let
   inherit (inputs) nixpkgs;
   inherit (inputs.cells) apparat devshell;
-  inherit (devshell.lib) cmd;
+  inherit (devshell.lib) pkg;
   cats = apparat.devshellCategories;
 in
   _: {
     packages = [nixpkgs.reuse];
     commands = [
-      (cmd nixpkgs.reuse cats.legal)
+      (pkg cats.legal nixpkgs.reuse)
     ];
   }

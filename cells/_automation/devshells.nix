@@ -6,9 +6,15 @@
 }: let
   inherit (inputs) nixpkgs std;
   inherit (inputs.cells) apparat devshell presets;
-  inherit (devshell.lib) cmd cmd';
+  inherit (devshell.lib) pkg pkg';
 
   l = inputs.nixpkgs.lib // builtins;
+
+  # FIXME: not yet working
+  # categorised' = categorised apparat.devshellCategories;
+  # general = categorised'.general.pkg;
+  # maintenance' = categorised'.maintenance.pkg';
+
   cats = apparat.devshellCategories;
 in
   l.mapAttrs (_: std.lib.dev.mkShell) {
@@ -27,8 +33,10 @@ in
       ];
       packages = [];
       commands = [
-        (cmd nixpkgs.just cats.general)
-        (cmd' "inspect-lock" nixpkgs.nix-melt cats.maintenance)
+        (pkg cats.general nixpkgs.just)
+        (pkg' "inspect-lock" cats.maintenance nixpkgs.nix-melt)
+        # (general nixpkgs.just)
+        # (maintenance' "inspect-lock" nixpkgs.nix-melt)
       ];
     };
   }

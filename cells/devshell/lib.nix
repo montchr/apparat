@@ -4,23 +4,44 @@
   inputs,
   cell,
 }: let
-  descWithHomepage = package: with package.meta; "${description} :: <${homepage}>";
-  withCategory = category: (attrs: (attrs // {inherit category;}));
-in {
-  inherit withCategory descWithHomepage;
+  inherit (inputs.cells.attrs.lib) enumAttrs;
+  l = inputs.nixpkgs.lib // builtins;
 
-  cmd = package: category: {
+  # categoryFn = cats: f: (l.genAttrs (l.attrValues cats) (s: f s));
+  # catFactory = cats: f: l.removeAttrs (categoryFn cats f) ["general commands"];
+  # pkgFactory = cats: catFactory cats pkg;
+
+  functionsPerCategory = fns: cats:
+    l.genAttrs cats (cat: l.mapAttrs (_: fn: fn cat) fns);
+
+  descWithHomepage = package: with package.meta; "${description} :: <${homepage}>";
+
+  withCategory = category: (attrs: (attrs // {inherit category;}));
+
+  pkg = category: package: {
     inherit category package;
     help = descWithHomepage package;
   };
 
-  cmd' = name: package: category: {
-    inherit name package category;
+  pkg' = category: name: package: {
+    inherit name category;
+    command = ''${l.getExe package} "$@"'';
     help = descWithHomepage package;
   };
 
-  inCategory = category: builtins.map (withCategory category);
+  /*
+  Type: [String] -> { ${fn} :: F }
+  */
+  categorised = functionsPerCategory {inherit pkg pkg';};
+in {
+  inherit
+    categorised
+    descWithHomepage
+    functionsPerCategory
+    pkg
+    pkg'
+    withCategory
+    ;
 
-  pkg = package: {inherit package;};
-  pkg' = name: package: {inherit name package;};
+  applyCategory = category: l.map (withCategory category);
 }
