@@ -60,6 +60,7 @@ in {
 
   inherit
     (networking)
+    getFqdn
     normalize-ip6-addr
     uri
     ;
