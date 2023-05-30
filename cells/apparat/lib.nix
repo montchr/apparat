@@ -13,6 +13,7 @@
   devshell = cells.devshell.lib;
   firefox = cells.firefox.lib;
   fzf = cells.fzf.lib;
+  hm = cells.home-manager.lib;
   kitty = cells.kitty.lib;
   networking = cells.networking.lib;
   nums = cells.nums.lib;
@@ -32,6 +33,7 @@ in {
     devshell
     firefox
     fzf
+    hm
     kitty
     networking
     nums
@@ -56,6 +58,11 @@ in {
     boolToOnOffString
     boolToYesNoString
     tern
+    ;
+
+  inherit
+    (hm)
+    mkHomeConfigs
     ;
 
   inherit
