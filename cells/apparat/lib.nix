@@ -15,6 +15,7 @@
   fzf = cells.fzf.lib;
   hm = cells.home-manager.lib;
   kitty = cells.kitty.lib;
+  neovim = cells.neovim.lib;
   networking = cells.networking.lib;
   nums = cells.nums.lib;
   options = cells.options.lib;
@@ -35,6 +36,7 @@ in {
     fzf
     hm
     kitty
+    neovim
     networking
     nums
     options
