@@ -25,22 +25,24 @@
       inherit inputs;
       cellsFrom = ./cells;
       cellBlocks = with std.blockTypes; [
-        (nixago "cfg")
+        (data "constants")
         (data "data")
-        (devshells "devshells")
         (data "devshellCategories")
+        (devshells "devshells")
         (functions "devshellProfiles")
         (functions "functions")
         (functions "homeModules")
         (functions "lib")
         (functions "modules")
-        (installables "packages")
         (functions "types")
+        (installables "packages")
+        (nixago "cfg")
       ];
     }
     {
       devShells = std.harvest self [["_automation" "devshells"]];
       homeManagerModules = std.pick self ["apparat" "homeModules"];
+      constants = std.pick self ["apparat" "constants"];
       lib = std.pick self ["apparat" "lib"];
       types = std.pick self ["apparat" "types"];
     };
