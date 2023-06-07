@@ -19,15 +19,7 @@
   in
     n: hexVal (l.mod 16 n) + hexVal (l.mod 16 (l.div n 16));
 in {
-  inherit aliases derivePolarity' toHex2;
-
-  /*
-  Guesstimate light/dark polarity for a base16 color scheme.
-  Like `derivePolarity'` but
-
-  Type: derivePolarity :: RgbDecTriplet -> SchemePolarity
-  */
-  derivePolarity = dec: derivePolarity' {inherit dec;};
+  inherit aliases toHex2;
 
   /*
   Calculate the integer sum of a hexadecimal string.
