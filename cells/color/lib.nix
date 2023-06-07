@@ -6,9 +6,11 @@
 }: let
   inherit (inputs.cells.strings.lib) maybeApplyPrefix;
   l = inputs.nixpkgs.lib // builtins;
+
   aliases = import ./lib/aliases.nix;
+  base16 = import ./lib/base16.nix;
 in {
-  inherit aliases;
+  inherit aliases base16;
 
   /*
   Prefix each value in an attrset of strings with a hashmark character to
@@ -16,7 +18,7 @@ in {
 
   TODO: validate against regex
 
-  Type: { $[name} :: String } -> { $[name} :: String }
+  Type: withHexPrefixes :: { $[name} :: String } -> { $[name} :: String }
 
   @partial
   */
@@ -25,7 +27,7 @@ in {
   /*
   Given a color scheme polarity (light|dark), return the opposite polarity.
 
-  Type: String -> String
+  Type: reversePolarity :: SchemePolarity -> SchemePolarity
 
   ## Examples
 
