@@ -1,11 +1,14 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 /*
-aliases _colorSchemeValues_
-:: AttrSet -> AttrSet
-@partial
+Given a base16 color scheme, map its values to common named aliases.
 
 Mapping of domain or semantic usages to Base16 color values.
+
+Type: aliases :: AttrSet -> AttrSet
+@partial
+
+FIXME: improve naming/structure/documentation...
 
 ## REFERENCES
 
