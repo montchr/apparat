@@ -6,7 +6,7 @@
 }: let
   inherit (inputs) cells;
 
-  colors = cells.colors.types;
+  color = cells.color.types;
   filesystem = cells.filesystem.types;
   networking = cells.networking.types;
   nums = cells.nums.types;
@@ -14,7 +14,7 @@
   user = cells.users.types;
 in {
   inherit
-    colors
+    color
     filesystem
     networking
     nums
@@ -23,8 +23,12 @@ in {
     ;
 
   inherit
-    (colors)
+    (color)
     hexColorType
+    rgbChannelHex
+    rgbChannelDec
+    rgbHex
+    rgbaHex
     ;
 
   inherit

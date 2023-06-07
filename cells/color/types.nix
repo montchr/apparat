@@ -4,7 +4,10 @@
   inputs,
   cell,
 }: let
+  inherit (cell.constants) hexPattern;
   l = inputs.nixpkgs.lib // builtins;
+
+  hexPattern' = count: ''${hexPattern}{${l.toString count}}'';
 in {
   hexColorType = l.mkOptionType {
     name = "hex-color";
@@ -13,4 +16,12 @@ in {
     # FIXME: pattern match
     check = x: l.isString x && !(l.hasPrefix "#" x);
   };
+
+  rgbChannelHex = l.types.strMatching (hexPattern' 2);
+
+  rgbChannelDec = l.types.ints.u8;
+
+  rgbHex = l.types.strMatching (hexPattern' 6);
+
+  rgbaHex = l.types.strMatching (hexPattern' 8);
 }
