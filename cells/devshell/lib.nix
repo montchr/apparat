@@ -19,7 +19,7 @@
   in
     meta.description
     + (l.optionalString (meta ? "homepage")
-      "=> <${meta.homepage}>");
+      " => <${meta.homepage}>");
 
   withCategory = category: (attrs: (attrs // {inherit category;}));
 
