@@ -14,7 +14,12 @@
   functionsPerCategory = fns: cats:
     l.genAttrs cats (cat: l.mapAttrs (_: fn: fn cat) fns);
 
-  descWithHomepage = package: with package.meta; "${description} :: <${homepage}>";
+  descWithHomepage = package: let
+    inherit (package) meta;
+  in
+    meta.description
+    + (l.optionalString (meta ? "homepage")
+      "=> <${meta.homepage}>");
 
   withCategory = category: (attrs: (attrs // {inherit category;}));
 
