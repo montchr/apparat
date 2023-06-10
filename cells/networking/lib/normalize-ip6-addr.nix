@@ -1,7 +1,17 @@
 # SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-###: <https://tools.ietf.org/html/rfc5952>
-###: Source: <https://git.thalheim.io/Mic92/stockholm/src/commit/0b2952f4ed9572521f7c4a21904943ac33c602b0/lib/default.nix#L107-L162>
+# Source: <https://git.thalheim.io/Mic92/stockholm/src/commit/0b2952f4ed9572521f7c4a21904943ac33c602b0/lib/default.nix#L107-L162>
+#
+# # RFC-5952 <https://tools.ietf.org/html/rfc5952>
+#
+# ## Test Cases
+#
+# - §4.1    |  2001:0db8::0001       |=> 2001:db8::1
+# - §4.2.1  |  2001:db8:0:0:0:0:2:1  |=> 2001:db8::2:1
+# - §4.2.2  |  2001:db8::1:1:1:1:1   |=> 2001:db8:0:1:1:1:1:1
+# - §4.2.3  |  2001:0:0:1:0:0:0:1    |=> 2001:0:0:1::1
+# - §4.3    |  2001:0DB8::1          |=> 2001:db8::1
+# - §6      |  2001:db8::1:80        |=> [2001:db8::1]:80
 {l, ...}: let
   max-run-0 = let
     both = v: {
