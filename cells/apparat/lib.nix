@@ -10,6 +10,7 @@
   attrsets = cells.attrsets.lib;
   booleans = cells.booleans.lib;
   color = cells.color.lib;
+  darwin = cells.darwin.lib;
   devshell = cells.devshell.lib;
   firefox = cells.firefox.lib;
   fzf = cells.fzf.lib;
@@ -31,6 +32,7 @@ in {
     attrsets
     booleans
     color
+    darwin
     devshell
     firefox
     fzf
