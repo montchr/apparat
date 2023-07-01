@@ -34,7 +34,7 @@ in
         default = null;
       };
 
-      ci = l.mkOption {
+      ci.enable = l.mkOption {
         description = ''
           Whether the host wants to be tested by some CI system.
           See ‹stockholm/krebs/2configs/buildbot-all.nix›
@@ -53,7 +53,7 @@ in
         default = false;
       };
 
-      monitoring = l.mkOption {
+      monitoring.enable = l.mkOption {
         description = ''
           Whether the host should be monitored by monitoring tools like Prometheus.
         '';
