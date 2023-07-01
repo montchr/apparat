@@ -6,4 +6,5 @@
 }: let
   inherit (inputs) cells;
   color = cells.color.constants;
-in {inherit color;}
+  networking = cells.networking.constants;
+in {inherit color networking;}
