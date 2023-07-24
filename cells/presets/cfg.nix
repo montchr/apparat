@@ -6,24 +6,25 @@
 }: let
   inherit (inputs) nixpkgs std;
   inherit (inputs.cells) tools;
+  inherit (std.lib.dev) mkNixago;
   l = inputs.nixpkgs.lib // builtins;
 in {
-  commitlint = tools.cfg.commitlint {
+  commitlint = (mkNixago tools.cfg.commitlint) {
     data = import ./cfg/commitlint.nix;
   };
-  editorconfig = std.lib.cfg.editorconfig {
+  editorconfig = (mkNixago std.lib.cfg.editorconfig) {
     data = import ./cfg/editorconfig.nix;
   };
-  lefthook = std.lib.cfg.lefthook {
+  lefthook = (mkNixago std.lib.cfg.lefthook) {
     data = import ./cfg/lefthook.nix;
   };
-  prettier = tools.cfg.prettier {
+  prettier = (mkNixago tools.cfg.prettier) {
     data = import ./cfg/prettier.nix;
   };
-  statix = tools.cfg.statix {
+  statix = (mkNixago tools.cfg.statix) {
     data = import ./cfg/statix.nix;
   };
-  treefmt = std.lib.cfg.treefmt {
+  treefmt = (mkNixago std.lib.cfg.treefmt) {
     data = import ./cfg/treefmt.nix;
     packages = [
       nixpkgs.alejandra
