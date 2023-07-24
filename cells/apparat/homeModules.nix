@@ -3,9 +3,4 @@
 {
   inputs,
   cell,
-}: let
-  inherit (inputs) cells;
-  color = cells.color.modules;
-in {
-  inherit (color) colorScheme;
-}
+}: {}
