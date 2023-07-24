@@ -8,13 +8,15 @@
   inputs.std.url = "github:divnix/std";
   inputs.haumea.url = "github:nix-community/haumea";
 
+  ##: placeholders
+  inputs.std.inputs.devshell.url = "github:numtide/devshell";
+  inputs.std.inputs.nixago.url = "github:nix-community/nixago";
+  inputs.blank.url = "github:divnix/blank";
+  inputs.nix-colors.follows = "blank";
+
   ##: deduped
   inputs.std.inputs.nixpkgs.follows = "nixpkgs";
   inputs.haumea.inputs.nixpkgs.follows = "nixpkgs";
-
-  ##: placeholders
-  inputs.blank.url = "github:divnix/blank";
-  inputs.nix-colors.follows = "blank";
 
   outputs = {
     std,
