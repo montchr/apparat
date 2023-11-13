@@ -18,13 +18,11 @@ in {
   TODO: `Option` not a proposed type: <https://typednix.dev/specification/types.html>
   */
   mkDisableOption = name:
-    l.mkEnableOption (
-      (l.mdDoc name)
-      // {
-        default = true;
-        example = false;
-      }
-    );
+    (l.mkEnableOption (l.mdDoc name))
+    // {
+      default = true;
+      example = false;
+    };
 
   mkOpt = type: default: l.mkOption {inherit type default;};
 
