@@ -71,6 +71,7 @@ in {
           _module.args =
             extraArgs
             // {
+              # FIXME: does not include builtins.toJSON ? what else?
               inherit (inputs.nixpkgs) lib;
               inherit theme;
             };
