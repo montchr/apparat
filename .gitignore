@@ -16,64 +16,15 @@ result
 build
 tmp/
 
-##: environment-specific
+##: local/private
 *.local
+.data
 .direnv/
 .env
-
-###: --- lang: javascript ------------------------------------------------------
-
-##: package managers
-node_modules/
-.npm/
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/sdks
-!.yarn/versions
-.yarn-integrity
-
-##: caches
-.eslintcache/
-.stylelintcache
-.turbo
-
-##: tests + generated libs
-coverage
-lib-cov
-*.lcov
-*.map
-
-##: logs
-logs
 *.log
-*.tsbuildinfo
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-.pnpm-debug.log*
-.node_repl_history
-
-##: nextjs
-.next/
-.vercel
-next-env.d.ts
-out/
-
-###: --- lang: php -------------------------------------------------------------
-
-.composer/
-vendor/
 
 
-###: --- tool: terraform -------------------------------------------------------
 
-*.tfstate*
-*.tfvars
-.terraform/
 
 ###: --- misc. clutter ---------------------------------------------------------
 
