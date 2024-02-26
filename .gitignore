@@ -18,6 +18,7 @@ tmp/
 
 ##: local/private
 *.local
+.cache
 .data
 .direnv/
 .env
