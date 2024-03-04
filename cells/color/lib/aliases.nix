@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
+# SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 /*
 Given a base16 color scheme, map its values to common named aliases.

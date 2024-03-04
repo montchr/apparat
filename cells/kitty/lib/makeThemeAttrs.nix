@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
+# SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # see: <https://github.com/kdrag0n/base16-kitty/blob/06bb401fa9a0ffb84365905ffbb959ae5bf40805/templates/default.mustache>

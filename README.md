@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2022-2023 Chris Montgomery <chris@cdom.io>
+SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
@@ -43,7 +43,7 @@ Minimum-viable essential configuration profiles for:
 
 Unless otherwise noted in file-specific SPDX headers:
 
-Copyright (C) 2022-2023 Chris Montgomery
+Copyright (C) 2022-2024 Chris Montgomery
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software

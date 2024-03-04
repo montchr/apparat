@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2023 Chris Montgomery <chris@cdom.io>
+# SPDX-FileCopyrightText: 2023-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-FileCopyrightText: Copyright (C) 2019-2022 Divnix and the Digga contributors
 # SPDX-License-Identifier: GPL-3.0-or-later OR MIT
 # Source: <https://github.com/divnix/digga/blob/0595ae70cdb5ccf1ab031199fe98551c4b378bd9/src/generators.nix>

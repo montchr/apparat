@@ -1,14 +1,14 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: apparat
 Upstream-Contact: Chris Montgomery <chris@cdom.io>
-Copyright: 2022-2023 Chris Montgomery <chris@cdom.io>
+Copyright: 2022-2024 Chris Montgomery <chris@cdom.io>
 License: GPL-3.0-or-later
 Source: https://git.sr.ht/~montchr/apparat
 
 Files: *.yaml
        *.yml
        */*.d.ts
-Copyright: 2022-2023 Chris Montgomery <chris@cdom.io>
+Copyright: 2022-2024 Chris Montgomery <chris@cdom.io>
 License: GPL-3.0-or-later
 
 Files: */.editorconfig
@@ -32,7 +32,7 @@ Files: */.editorconfig
        *.template
        *.toml
        cells/templates/*
-Copyright: 2022-2023 Chris Montgomery <chris@cdom.io>
+Copyright: 2022-2024 Chris Montgomery <chris@cdom.io>
 License: CC0-1.0
 
 Files: *.md
@@ -40,5 +40,5 @@ Files: *.md
        *.txt
        **/stories/*
        **/*.stories.*
-Copyright: 2022-2023 Chris Montgomery <chris@cdom.io>
+Copyright: 2022-2024 Chris Montgomery <chris@cdom.io>
 License: CC-BY-NC-SA-4.0
