@@ -4,65 +4,53 @@
   description = "apparat";
 
   ##: core
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  inputs.std.url = "github:divnix/std";
+  inputs.flake-parts.url = "github:hercules-ci/flake-parts";
+  inputs.devshell.url = "github:numtide/devshell";
   inputs.haumea.url = "github:nix-community/haumea";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   ##: placeholders
-  inputs.std.inputs.devshell.url = "github:numtide/devshell";
-  inputs.std.inputs.nixago.url = "github:nix-community/nixago";
   inputs.blank.url = "github:divnix/blank";
   inputs.nix-colors.follows = "blank";
 
   ##: deduped
-  inputs.std.inputs.nixpkgs.follows = "nixpkgs";
   inputs.haumea.inputs.nixpkgs.follows = "nixpkgs";
 
-  outputs =
-    { std, self, ... }@inputs:
-    std.growOn
-      {
-        inherit inputs;
-        cellsFrom = ./cells;
-        cellBlocks = with std.blockTypes; [
-          (data "constants")
-          (data "data")
-          (data "devshellCategories")
-          (devshells "devshells")
-          (functions "devshellProfiles")
-          (functions "functions")
-          (functions "homeModules")
-          (functions "lib")
-          (functions "modules")
-          (functions "types")
-          (installables "packages")
-          (nixago "cfg")
-        ];
-      }
-      {
-        devShells = std.harvest self [
-          [
-            "_automation"
-            "devshells"
-          ]
-        ];
-        homeManagerModules = std.pick self [
-          "apparat"
-          "homeModules"
-        ];
-        constants = std.pick self [
-          "apparat"
-          "constants"
-        ];
-        lib = std.pick self [
-          "apparat"
-          "lib"
-        ];
-        types = std.pick self [
-          "apparat"
-          "types"
-        ];
-      };
+  outputs = {flake-parts, ...} @ inputs:
+    flake-parts.lib.mkFlake {inherit inputs;} {
+      systems = ["aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux"];
+      imports = [
+        inputs.devshell.flakeModule
+
+        ./devshells.nix
+      ];
+    };
+
+  # std.growOn {
+  #   inherit inputs;
+  #   cellsFrom = ./cells;
+  #   cellBlocks = with std.blockTypes; [
+  #     (data "constants")
+  #     (data "data")
+  #     (data "devshellCategories")
+  #     (devshells "devshells")
+  #     (functions "devshellProfiles")
+  #     (functions "functions")
+  #     (functions "homeModules")
+  #     (functions "lib")
+  #     (functions "modules")
+  #     (functions "types")
+  #     (installables "packages")
+  #     (nixago "cfg")
+  #   ];
+  # }
+  # {
+  #   devShells = std.harvest self [["_automation" "devshells"]];
+  #   homeManagerModules = std.pick self ["apparat" "homeModules"];
+  #   constants = std.pick self ["apparat" "constants"];
+  #   lib = std.pick self ["apparat" "lib"];
+  #   types = std.pick self ["apparat" "types"];
+  # };
 
   nixConfig = {
     extra-experimental-features = "nix-command flakes";
