@@ -1,0 +1,20 @@
+commit-msg:
+  commands:
+    commitlint:
+      run: "# Allow WIP, fixup!/squash! commits locally\n[[ \"$(head -n 1 {1})\" =~\
+        \ ^WIP(:.*)?$|^wip(:.*)?$|fixup\\!.*|squash\\!.* ]] \\\n  || commitlint --edit\
+        \ {1}\n"
+      skip:
+      - merge
+      - rebase
+pre-commit:
+  commands:
+    lint-then-fmt:
+      run: just fmt {staged_files}
+      skip:
+      - merge
+      - rebase
+pre-push:
+  commands:
+    check-licenses:
+      run: reuse lint
