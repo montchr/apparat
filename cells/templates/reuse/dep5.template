@@ -17,6 +17,7 @@ Files: */.editorconfig
        */.gitignore
        */.htaccess
        */.prettierignore
+       .dir-locals.el
        .editorconfig
        .env*
        .eslintignore
