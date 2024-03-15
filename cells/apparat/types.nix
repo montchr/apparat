@@ -11,6 +11,7 @@
   networking = cells.networking.types;
   nums = cells.nums.types;
   secrets = cells.secrets.types;
+  typography = cells.typography.types;
   user = cells.users.types;
 in {
   inherit
@@ -19,6 +20,7 @@ in {
     networking
     nums
     secrets
+    typography
     user
     ;
 
