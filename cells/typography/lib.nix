@@ -30,7 +30,7 @@
 
   fontWeights = otfWeights // aliases;
 in {
-  inherit fontWeights;
+  inherit fontWeights otfWeights;
 
   /*
   fontWeightName _numericWeight_
