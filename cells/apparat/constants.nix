@@ -7,4 +7,8 @@
   inherit (inputs) cells;
   color = cells.color.constants;
   networking = cells.networking.constants;
-in {inherit color networking;}
+  typography = cells.typography.constants;
+in {
+  inherit color networking typography;
+  inherit (typography) fontWeights;
+}

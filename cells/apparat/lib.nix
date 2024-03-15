@@ -100,7 +100,6 @@ in {
 
   inherit
     (typography)
-    fontWeights
     fontWeightName
     ;
 
