@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2024 Chris Montgomery <chris@cdom.io>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Reference: https://github.com/ryanoasis/nerd-fonts/wiki/Glyph-Sets-and-Code-Points
 # Updated: <2024-05-08 Wed 11:03>
 {
