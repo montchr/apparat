@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 { inputs, cell }:
 let
-  codepoints = import ./constants/codepoints.nix;
 
   # <https://learn.microsoft.com/en-us/typography/opentype/spec/os2#usweightclass>
   otfWeights = {
@@ -29,5 +28,9 @@ let
   fontWeights = otfWeights // aliases;
 in
 {
-  inherit codepoints fontWeights otfWeights;
+  inherit fontWeights otfWeights;
+
+  glyphsets = {
+    symbols-nerd-font = import ./constants/glyphsets/symbols-nerd-font.nix;
+  };
 }

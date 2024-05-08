@@ -9,5 +9,5 @@ let
 in
 {
   inherit color networking typography;
-  inherit (typography) codepoints fontWeights;
+  inherit (typography) glyphsets fontWeights;
 }
