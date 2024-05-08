@@ -1,10 +1,8 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
-  l = inputs.nixpkgs.lib // builtins;
+{ inputs, cell }:
+let
+  codepoints = import ./constants/codepoints.nix;
 
   # <https://learn.microsoft.com/en-us/typography/opentype/spec/os2#usweightclass>
   otfWeights = {
@@ -29,6 +27,7 @@
   };
 
   fontWeights = otfWeights // aliases;
-in {
-  inherit fontWeights otfWeights;
+in
+{
+  inherit codepoints fontWeights otfWeights;
 }
