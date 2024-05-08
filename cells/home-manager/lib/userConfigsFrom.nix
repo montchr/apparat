@@ -6,20 +6,19 @@
   l,
   inputs,
   cell,
-}: let
+}:
+let
   inherit (inputs.cells.networking.lib) getFqdn;
 in
-  /*
+/*
   Extract all Home Manager configurations from a single NixOS or nix-darwin
   system configuration into a new attrset keyed by the format `<username>@<fqdn>`.
 
   Useful in generating the `homeConfigurations` flake output for
   interoperability with the `home-manager` CLI.
-  */
-  systemConfiguration:
-    l.mapAttrs'
-    (user: v: {
-      name = "${user}@${getFqdn systemConfiguration}";
-      value = v.home;
-    })
-    systemConfiguration.config.home-manager.users
+*/
+systemConfiguration:
+l.mapAttrs' (user: v: {
+  name = "${user}@${getFqdn systemConfiguration}";
+  value = v.home;
+}) systemConfiguration.config.home-manager.users

@@ -1,9 +1,7 @@
 # SPDX-FileCopyrightText: 2023-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   inherit (inputs) cells;
 
   color = cells.color.types;
@@ -13,7 +11,8 @@
   secrets = cells.secrets.types;
   typography = cells.typography.types;
   user = cells.users.types;
-in {
+in
+{
   inherit
     color
     filesystem
@@ -24,8 +23,7 @@ in {
     user
     ;
 
-  inherit
-    (color)
+  inherit (color)
     hexColorType
     rgbChannelHex
     rgbChannelDec
@@ -33,15 +31,9 @@ in {
     rgbaHex
     ;
 
-  inherit
-    (filesystem)
-    absolute-pathname
-    filename
-    pathname
-    ;
+  inherit (filesystem) absolute-pathname filename pathname;
 
-  inherit
-    (networking)
+  inherit (networking)
     cidrAddr
     cidrAddr4
     cidrAddr6
@@ -52,16 +44,14 @@ in {
     ipAddr6
     ;
 
-  inherit
-    (nums)
+  inherit (nums)
     lowerBoundedInt
     uint
     boundedInt
     positive
     ;
 
-  inherit
-    (secrets)
+  inherit (secrets)
     binary-cache-pubkey
     pgp-pubkey
     ssh-pubkey

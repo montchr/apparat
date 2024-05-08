@@ -1,9 +1,7 @@
 # SPDX-FileCopyrightText: 2023-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   inherit (inputs) cells;
 
   # TODO: this hurts...
@@ -27,7 +25,8 @@
   users = cells.users.lib;
   yabai = cells.yabai.lib;
   yt-dl = cells.yt-dl.lib;
-in {
+in
+{
   inherit
     attrsets
     booleans
@@ -51,28 +50,13 @@ in {
     yt-dl
     ;
 
-  inherit
-    (attrsets)
-    enumAttrs
-    lift
-    ;
+  inherit (attrsets) enumAttrs lift;
 
-  inherit
-    (booleans)
-    boolToOnOffString
-    boolToYesNoString
-    tern
-    ;
+  inherit (booleans) boolToOnOffString boolToYesNoString tern;
 
-  inherit
-    (networking)
-    getFqdn
-    normalize-ip6-addr
-    uri
-    ;
+  inherit (networking) getFqdn normalize-ip6-addr uri;
 
-  inherit
-    (nums)
+  inherit (nums)
     genId
     genId31
     genId32
@@ -80,16 +64,14 @@ in {
     toFloat
     ;
 
-  inherit
-    (options)
+  inherit (options)
     mkDisableOption
     mkOpt
     mkOpt'
     mkBoolOpt
     ;
 
-  inherit
-    (tree)
+  inherit (tree)
     hasEnabledLeaf
     rake
     treesWithEnabledLeaf
@@ -98,18 +80,11 @@ in {
   flattenTree = tree.flatten';
   flattenTreeSep = tree.flatten;
 
-  inherit
-    (typography)
-    fontWeightName
-    ;
+  inherit (typography) fontWeightName;
 
-  inherit
-    (users)
-    homePrefix
-    ;
+  inherit (users) homePrefix;
 
-  inherit
-    (strings)
+  inherit (strings)
     lowerFirstChar
     maybeApplyPrefix
     quote

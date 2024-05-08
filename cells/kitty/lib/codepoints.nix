@@ -1,25 +1,20 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{lib}: let
+{ lib }:
+let
   inherit (builtins) isString;
   inherit (lib) concatMapStringsSep;
 
-  /*
-  @partial
-  */
+  # @partial
   range = concatMapStringsSep "-" prefix;
 
-  fromVal = x:
-    if (isString x)
-    then (prefix x)
-    else (range x);
+  fromVal = x: if (isString x) then (prefix x) else (range x);
 
   prefix = x: "U+" + x;
-in rec {
+in
+rec {
   inherit fromVal prefix range;
 
-  /*
-  @partial
-  */
+  # @partial
   string = concatMapStringsSep "," fromVal;
 }

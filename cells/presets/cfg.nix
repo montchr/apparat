@@ -1,33 +1,22 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   inherit (inputs) nixpkgs std;
   inherit (inputs.cells) tools;
   inherit (std.lib.dev) mkNixago;
   l = inputs.nixpkgs.lib // builtins;
-in {
-  commitlint = (mkNixago tools.cfg.commitlint) {
-    data = import ./cfg/commitlint.nix;
-  };
-  editorconfig = (mkNixago std.lib.cfg.editorconfig) {
-    data = import ./cfg/editorconfig.nix;
-  };
-  lefthook = (mkNixago std.lib.cfg.lefthook) {
-    data = import ./cfg/lefthook.nix;
-  };
-  prettier = (mkNixago tools.cfg.prettier) {
-    data = import ./cfg/prettier.nix;
-  };
-  statix = (mkNixago tools.cfg.statix) {
-    data = import ./cfg/statix.nix;
-  };
+in
+{
+  commitlint = (mkNixago tools.cfg.commitlint) { data = import ./cfg/commitlint.nix; };
+  editorconfig = (mkNixago std.lib.cfg.editorconfig) { data = import ./cfg/editorconfig.nix; };
+  lefthook = (mkNixago std.lib.cfg.lefthook) { data = import ./cfg/lefthook.nix; };
+  prettier = (mkNixago tools.cfg.prettier) { data = import ./cfg/prettier.nix; };
+  statix = (mkNixago tools.cfg.statix) { data = import ./cfg/statix.nix; };
   treefmt = (mkNixago std.lib.cfg.treefmt) {
     data = import ./cfg/treefmt.nix;
     packages = [
-      nixpkgs.alejandra
+      nixpkgs.nixfmt-rfc-style
       nixpkgs.deadnix
       nixpkgs.nodePackages.eslint
       nixpkgs.nodePackages.prettier

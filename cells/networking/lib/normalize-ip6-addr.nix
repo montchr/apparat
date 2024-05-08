@@ -12,69 +12,59 @@
 # - §4.2.3  |  2001:0:0:1:0:0:0:1    |=> 2001:0:0:1::1
 # - §4.3    |  2001:0DB8::1          |=> 2001:db8::1
 # - §6      |  2001:db8::1:80        |=> [2001:db8::1]:80
-{l, ...}: let
-  max-run-0 = let
-    both = v: {
-      off = v;
-      pos = v;
-    };
-    gt = a: b: a.pos - a.off > b.pos - b.off;
+{ l, ... }:
+let
+  max-run-0 =
+    let
+      both = v: {
+        off = v;
+        pos = v;
+      };
+      gt = a: b: a.pos - a.off > b.pos - b.off;
 
-    chkmax = ctx: {
-      cur = both (ctx.cur.pos + 1);
-      max =
-        if gt ctx.cur ctx.max
-        then ctx.cur
-        else ctx.max;
-    };
-
-    incpos = ctx:
-      l.recursiveUpdate ctx {
-        cur.pos = ctx.cur.pos + 1;
+      chkmax = ctx: {
+        cur = both (ctx.cur.pos + 1);
+        max = if gt ctx.cur ctx.max then ctx.cur else ctx.max;
       };
 
-    f = ctx: blk:
-      (
-        if blk == "0"
-        then incpos
-        else chkmax
-      )
-      ctx;
-    z = {
-      cur = both 0;
-      max = both 0;
-    };
-  in
+      incpos = ctx: l.recursiveUpdate ctx { cur.pos = ctx.cur.pos + 1; };
+
+      f = ctx: blk: (if blk == "0" then incpos else chkmax) ctx;
+      z = {
+        cur = both 0;
+        max = both 0;
+      };
+    in
     blks: (chkmax (l.foldl' f z blks)).max;
 
-  group-zeros = a: let
-    blks = l.splitString ":" a;
-    max = max-run-0 blks;
-    lhs = l.take max.off blks;
-    rhs = l.drop max.pos blks;
-  in
-    if max.pos == 0
-    then a
-    else let
-      sep =
-        if 8 - (l.length lhs + l.length rhs) == 1
-        then ":0:"
-        else "::";
-    in "${l.concatStringsSep ":" lhs}${sep}${l.concatStringsSep ":" rhs}";
-
-  drop-leading-zeros = let
-    f = block: let
-      res = l.match "0*(.+)" block;
+  group-zeros =
+    a:
+    let
+      blks = l.splitString ":" a;
+      max = max-run-0 blks;
+      lhs = l.take max.off blks;
+      rhs = l.drop max.pos blks;
     in
-      if res == null
-      then block # empty block
-      else l.elemAt res 0;
-  in
+    if max.pos == 0 then
+      a
+    else
+      let
+        sep = if 8 - (l.length lhs + l.length rhs) == 1 then ":0:" else "::";
+      in
+      "${l.concatStringsSep ":" lhs}${sep}${l.concatStringsSep ":" rhs}";
+
+  drop-leading-zeros =
+    let
+      f =
+        block:
+        let
+          res = l.match "0*(.+)" block;
+        in
+        if res == null then
+          block # empty block
+        else
+          l.elemAt res 0;
+    in
     a: l.concatStringsSep ":" (l.map f (l.splitString ":" a));
 in
-  a:
-    l.toLower (
-      if l.test ".*::.*" a
-      then a
-      else group-zeros (drop-leading-zeros a)
-    )
+a: l.toLower (if l.test ".*::.*" a then a else group-zeros (drop-leading-zeros a))

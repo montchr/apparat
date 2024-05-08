@@ -7,5 +7,5 @@
     ".direnv"
     ".std"
   ];
-  disabled = ["useless_parens"];
+  disabled = [ "useless_parens" ];
 }

@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # see: <https://github.com/kdrag0n/base16-kitty/blob/06bb401fa9a0ffb84365905ffbb959ae5bf40805/templates/default.mustache>
-{colors}: (with colors; {
+{ colors }:
+(with colors; {
   ##: by role
   background = base00;
   foreground = base05;

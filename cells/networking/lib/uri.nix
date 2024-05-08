@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 ###: Source: <https://git.thalheim.io/Mic92/stockholm/src/commit/0b2952f4ed9572521f7c4a21904943ac33c602b0/lib/uri.nix>
-{l, ...}: let
+{ l, ... }:
+let
   /*
-  Regular expression to match URIs per RFC3986
-  via <http://jmrware.com/articles/2009/uri_regexp/URI_regex.html#uri-40>
+    Regular expression to match URIs per RFC3986
+    via <http://jmrware.com/articles/2009/uri_regexp/URI_regex.html#uri-40>
   */
   native-regex = ''
     # RFC-3986 URI component:  URI
@@ -52,29 +53,32 @@
   '';
 
   /*
-  POSIX regular expression to match URIs per RFC3986
-  via <http://jmrware.com/articles/2009/uri_regexp/URI_regex.html#uri-40>
+    POSIX regular expression to match URIs per RFC3986
+    via <http://jmrware.com/articles/2009/uri_regexp/URI_regex.html#uri-40>
   */
-  posix-extended-regex = let
-    removeComment = s:
-      l.elemAt (l.match "^((\\\\#|[^#])*)(#.*)?$" s) 0;
+  posix-extended-regex =
+    let
+      removeComment = s: l.elemAt (l.match "^((\\\\#|[^#])*)(#.*)?$" s) 0;
 
-    removeWhitespace =
-      l.replaceStrings [" "] [""];
+      removeWhitespace = l.replaceStrings [ " " ] [ "" ];
 
-    moveDashToEndOfCharacterClass = s: let
-      result = l.match "(.*)\\\\-([^]]+)(].*)" s;
-      s' = l.elemAt result 0 + l.elemAt result 1 + "-" + l.elemAt result 2;
+      moveDashToEndOfCharacterClass =
+        s:
+        let
+          result = l.match "(.*)\\\\-([^]]+)(].*)" s;
+          s' = l.elemAt result 0 + l.elemAt result 1 + "-" + l.elemAt result 2;
+        in
+        if result != null then moveDashToEndOfCharacterClass s' else s;
     in
-      if result != null
-      then moveDashToEndOfCharacterClass s'
-      else s;
-  in
-    l.concatStrings
-    (l.foldl' (a: f: map f a) (l.splitString "\n" native-regex) [
-      removeComment
-      moveDashToEndOfCharacterClass
-      (l.replaceStrings ["(?:"] ["("])
-      removeWhitespace
-    ]);
-in {inherit native-regex posix-extended-regex;}
+    l.concatStrings (
+      l.foldl' (a: f: map f a) (l.splitString "\n" native-regex) [
+        removeComment
+        moveDashToEndOfCharacterClass
+        (l.replaceStrings [ "(?:" ] [ "(" ])
+        removeWhitespace
+      ]
+    );
+in
+{
+  inherit native-regex posix-extended-regex;
+}

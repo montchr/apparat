@@ -1,12 +1,11 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   inherit (inputs.cells.strings.lib) test;
   l = inputs.nixpkgs.lib // builtins;
-in rec {
+in
+rec {
   # POSIX.1‐2017, 3.281 Portable Filename
   filename = l.mkOptionType {
     name = "POSIX portable filename";
@@ -24,12 +23,14 @@ in rec {
   # POSIX.1-2017, 3.271 Pathname
   pathname = l.mkOptionType {
     name = "POSIX pathname";
-    check = x: let
-      # The filter is used to normalize paths, i.e. to remove duplicated and
-      # trailing slashes.  It also removes leading slashes, thus we have to
-      # check for "/" explicitly below.
-      xs = l.filter (s: l.stringLength s > 0) (l.splitString "/" x);
-    in
+    check =
+      x:
+      let
+        # The filter is used to normalize paths, i.e. to remove duplicated and
+        # trailing slashes.  It also removes leading slashes, thus we have to
+        # check for "/" explicitly below.
+        xs = l.filter (s: l.stringLength s > 0) (l.splitString "/" x);
+      in
       l.isString x && (x == "/" || (l.length xs > 0 && l.all filename.check xs));
     merge = l.mergeOneOption;
   };

@@ -1,11 +1,10 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   l = inputs.nixpkgs.lib // builtins;
-in {
+in
+{
   isDarwin = l.hasSuffix "-darwin";
   isLinux = l.hasSuffix "-linux";
 }

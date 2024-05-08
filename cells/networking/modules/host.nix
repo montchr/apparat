@@ -5,20 +5,18 @@
   cell,
   self,
   ...
-}: let
+}:
+let
   inherit (cell.types) label;
-  inherit
-    (inputs.cells.secrets.types)
-    binary-cache-pubkey
-    ssh-pubkey
-    ssh-privkey
-    ;
+  inherit (inputs.cells.secrets.types) binary-cache-pubkey ssh-pubkey ssh-privkey;
   inherit (inputs.cells.users.modules) user;
   inherit (self) net;
   l = inputs.nixpkgs.lib // builtins;
   t = l.types;
 in
-  t.submodule ({config, ...}: {
+t.submodule (
+  { config, ... }:
+  {
     options = {
       name = l.mkOption {
         type = label;
@@ -26,7 +24,7 @@ in
       };
       nets = l.mkOption {
         type = t.attrsOf net;
-        default = {};
+        default = { };
       };
 
       binary-cache.pubkey = l.mkOption {
@@ -61,13 +59,18 @@ in
         default = false;
       };
 
-      owner = l.mkOption {
-        type = user;
-      };
+      owner = l.mkOption { type = user; };
 
       extraZones = l.mkOption {
-        default = {};
-        type = t.attrsOf (t.enum ["A" "AAAA" "MX" "NS"]);
+        default = { };
+        type = t.attrsOf (
+          t.enum [
+            "A"
+            "AAAA"
+            "MX"
+            "NS"
+          ]
+        );
       };
 
       secure = l.mkOption {
@@ -105,4 +108,5 @@ in
       #   default = false;
       # };
     };
-  })
+  }
+)

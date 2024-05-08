@@ -1,9 +1,7 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   inherit (inputs.cells) lib filesystem secrets;
   inherit (lib.functions.ids) genId31;
   inherit (filesystem.types) absolute-pathname;
@@ -12,7 +10,9 @@
   l = inputs.nixpkgs.lib // builtins;
   t = l.types;
 in
-  t.submodule ({config, ...}: {
+t.submodule (
+  { config, ... }:
+  {
     options = {
       home = l.mkOption {
         type = absolute-pathname;
@@ -30,7 +30,7 @@ in
       };
       pgp.pubkeys = l.mkOption {
         type = t.attrsOf pgp-pubkey;
-        default = {};
+        default = { };
         description = ''
           Set of user's PGP public keys.
 
@@ -49,4 +49,5 @@ in
         defaultText = "genId31 ‹name›";
       };
     };
-  })
+  }
+)

@@ -1,22 +1,23 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 /*
-Given a base16 color scheme, map its values to common named aliases.
+  Given a base16 color scheme, map its values to common named aliases.
 
-Mapping of domain or semantic usages to Base16 color values.
+  Mapping of domain or semantic usages to Base16 color values.
 
-Type: aliases :: AttrSet -> AttrSet
-@partial
+  Type: aliases :: AttrSet -> AttrSet
+  @partial
 
-FIXME: improve naming/structure/documentation...
+  FIXME: improve naming/structure/documentation...
 
-## REFERENCES
+  ## REFERENCES
 
-- <https://github.com/tinted-theming/base24/blob/master/styling.md>
-- <https://github.com/tinted-theming/base17/blob/master/styling.md>
-- a bottomless pit of despair at the end of history...
+  - <https://github.com/tinted-theming/base24/blob/master/styling.md>
+  - <https://github.com/tinted-theming/base17/blob/master/styling.md>
+  - a bottomless pit of despair at the end of history...
 */
-colors: let
+colors:
+let
   term = with colors; {
     black = base00;
     brightBlack = base08;
@@ -54,7 +55,8 @@ colors: let
     "14" = brightCyan;
     "15" = brightWhite;
   };
-in (with colors; {
+in
+(with colors; {
   inherit term ansi;
 
   background = base00;

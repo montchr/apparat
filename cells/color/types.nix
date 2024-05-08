@@ -1,14 +1,13 @@
 # SPDX-FileCopyrightText: 2023-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   inherit (cell.constants) hexPattern;
   l = inputs.nixpkgs.lib // builtins;
 
   hexPattern' = count: ''${hexPattern}{${l.toString count}}'';
-in {
+in
+{
   hexColorType = l.mkOptionType {
     name = "hex-color";
     descriptionClass = "noun";

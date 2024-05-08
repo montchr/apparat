@@ -1,24 +1,24 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   l = inputs.nixpkgs.lib // builtins;
   t = l.types;
-in {
+in
+{
   binary-cache-pubkey = t.str;
   pgp-pubkey = t.str;
   ssh-pubkey = t.str;
   ssh-privkey = t.submodule {
     options = {
       bits = l.mkOption {
-        type = t.nullOr (t.enum ["4096"]);
+        type = t.nullOr (t.enum [ "4096" ]);
         default = null;
       };
       path = l.mkOption {
         type = t.either t.path t.str;
-        apply = x:
+        apply =
+          x:
           {
             path = l.toString x;
             string = x;
@@ -26,7 +26,10 @@ in {
           .${l.typeOf x};
       };
       type = l.mkOption {
-        type = t.enum ["rsa" "ed25519"];
+        type = t.enum [
+          "rsa"
+          "ed25519"
+        ];
         default = "ed25519";
       };
     };

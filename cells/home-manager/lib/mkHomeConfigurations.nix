@@ -8,9 +8,7 @@
   cell,
 }:
 /*
-Build a `homeConfigurations` attribute from a set of NixOS or nix-darwin
-system configurations.
+  Build a `homeConfigurations` attribute from a set of NixOS or nix-darwin
+  system configurations.
 */
-configs:
-l.foldl (acc: c: acc // (cell.lib.userConfigsFrom c)) {}
-(l.attrValues configs)
+configs: l.foldl (acc: c: acc // (cell.lib.userConfigsFrom c)) { } (l.attrValues configs)

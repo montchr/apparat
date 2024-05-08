@@ -6,12 +6,12 @@
 {
   formatter = {
     nix = {
-      command = "alejandra";
-      includes = ["*.nix"];
+      command = "nixfmt";
+      includes = [ "*.nix" ];
     };
     prettier = {
       command = "prettier";
-      options = ["--write"];
+      options = [ "--write" ];
       includes = [
         "*.cjs"
         "*.css"
@@ -28,20 +28,30 @@
         "*.yaml"
         "*.yml"
       ];
-      excludes = [];
+      excludes = [ ];
     };
     shell = {
       command = "shfmt";
       # shfmt will read settings from `.editorconfig` as long as no parser or
       # printer flags are passed. See `man shfmt` for details.
-      options = ["--simplify" "--write"];
-      includes = ["*.sh" "*.bash"];
+      options = [
+        "--simplify"
+        "--write"
+      ];
+      includes = [
+        "*.sh"
+        "*.bash"
+      ];
     };
     toml = {
       command = "prettier";
-      options = ["--plugin" "prettier-plugin-toml" "--write"];
-      includes = ["*.toml"];
-      excludes = [];
+      options = [
+        "--plugin"
+        "prettier-plugin-toml"
+        "--write"
+      ];
+      includes = [ "*.toml" ];
+      excludes = [ ];
     };
   };
 }

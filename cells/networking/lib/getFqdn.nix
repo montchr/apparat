@@ -4,15 +4,14 @@
 # Source: <https://github.com/divnix/digga/blob/0595ae70cdb5ccf1ab031199fe98551c4b378bd9/src/generators.nix>
 _:
 /*
-Determine the fully-qualified domain name (FQDN) for a NixOS system.
+  Determine the fully-qualified domain name (FQDN) for a NixOS system.
 
-Types: { String :: C } -> String
+  Types: { String :: C } -> String
 */
-nixosConfiguration: let
+nixosConfiguration:
+let
   net = nixosConfiguration.config.networking;
   fqdn =
-    if (net ? domain) && (net.domain != null)
-    then "${net.hostName}.${net.domain}"
-    else net.hostName;
+    if (net ? domain) && (net.domain != null) then "${net.hostName}.${net.domain}" else net.hostName;
 in
-  fqdn
+fqdn

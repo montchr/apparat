@@ -1,11 +1,9 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
+{ inputs, cell }:
 {
-  inputs,
-  cell,
-}: {
-  data = {};
+  data = { };
   output = ".commitlintrc.json";
   format = "json";
-  packages = [inputs.nixpkgs.commitlint];
+  packages = [ inputs.nixpkgs.commitlint ];
 }

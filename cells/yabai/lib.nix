@@ -1,22 +1,20 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   inherit (inputs.nixpkgs.lib) concatLines concatMapStrings mapAttrsToList;
   inherit (inputs.cells.booleans.lib) boolToOnOffString;
-  inherit (builtins) concatStringsSep head isBool last toString;
+  inherit (builtins)
+    concatStringsSep
+    head
+    isBool
+    last
+    toString
+    ;
 
-  formatValue = v:
-    if isBool v
-    then boolToOnOffString v
-    else toString v;
+  formatValue = v: if isBool v then boolToOnOffString v else toString v;
 
-  toArgsString = args:
-    concatStringsSep " " (mapAttrsToList
-      (k: v: "${k}='${formatValue v}'")
-      args);
+  toArgsString = args: concatStringsSep " " (mapAttrsToList (k: v: "${k}='${formatValue v}'") args);
 
   mkSetting = name: value: ''
     yabai -m config ${name} ${formatValue value}
@@ -29,19 +27,21 @@
   mkSignal = event: action: args: ''
     yabai -m signal --add event='${event}' action='${action}' ${toArgsString args}
   '';
-in {
-  inherit toArgsString mkRule mkSetting mkSignal;
+in
+{
+  inherit
+    toArgsString
+    mkRule
+    mkSetting
+    mkSignal
+    ;
 
-  mkSignal' = e: a: mkSignal e a {};
+  mkSignal' = e: a: mkSignal e a { };
 
-  /*
-  @partial
-  */
+  # @partial
   mkRules = concatMapStrings (v: mkRule (head v) (last v));
 
-  /*
-  @partial
-  */
+  # @partial
   mkSignals = concatMapStrings mkSignal;
 
   toYabaiConfig = opts: concatLines (mapAttrsToList mkSetting opts);

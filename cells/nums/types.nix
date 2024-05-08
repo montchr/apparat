@@ -3,18 +3,18 @@
 #
 # Sources:
 # - <https://git.thalheim.io/Mic92/stockholm/src/commit/6cb7fb16a1e4b9a70fc4668dd1c9db19a3ea1c5c/lib/types.nix>
-{
-  inputs,
-  cell,
-}: let
+{ inputs, cell }:
+let
   l = inputs.nixpkgs.lib // builtins;
-  lowerBoundedInt = min:
+  lowerBoundedInt =
+    min:
     l.mkOptionType {
       name = "lower bounded integer";
       check = x: l.isInt x && min <= x;
       merge = l.mergeOneOption;
     };
-in {
+in
+{
   inherit lowerBoundedInt;
 
   uint = l.mkOptionType {
@@ -23,7 +23,8 @@ in {
     merge = l.mergeOneOption;
   };
 
-  boundedInt = min: max:
+  boundedInt =
+    min: max:
     l.mkOptionType {
       name = "bounded integer";
       check = x: l.isInt x && min <= x && x <= max;

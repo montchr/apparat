@@ -18,36 +18,51 @@
   inputs.std.inputs.nixpkgs.follows = "nixpkgs";
   inputs.haumea.inputs.nixpkgs.follows = "nixpkgs";
 
-  outputs = {
-    std,
-    self,
-    ...
-  } @ inputs:
-    std.growOn {
-      inherit inputs;
-      cellsFrom = ./cells;
-      cellBlocks = with std.blockTypes; [
-        (data "constants")
-        (data "data")
-        (data "devshellCategories")
-        (devshells "devshells")
-        (functions "devshellProfiles")
-        (functions "functions")
-        (functions "homeModules")
-        (functions "lib")
-        (functions "modules")
-        (functions "types")
-        (installables "packages")
-        (nixago "cfg")
-      ];
-    }
-    {
-      devShells = std.harvest self [["_automation" "devshells"]];
-      homeManagerModules = std.pick self ["apparat" "homeModules"];
-      constants = std.pick self ["apparat" "constants"];
-      lib = std.pick self ["apparat" "lib"];
-      types = std.pick self ["apparat" "types"];
-    };
+  outputs =
+    { std, self, ... }@inputs:
+    std.growOn
+      {
+        inherit inputs;
+        cellsFrom = ./cells;
+        cellBlocks = with std.blockTypes; [
+          (data "constants")
+          (data "data")
+          (data "devshellCategories")
+          (devshells "devshells")
+          (functions "devshellProfiles")
+          (functions "functions")
+          (functions "homeModules")
+          (functions "lib")
+          (functions "modules")
+          (functions "types")
+          (installables "packages")
+          (nixago "cfg")
+        ];
+      }
+      {
+        devShells = std.harvest self [
+          [
+            "_automation"
+            "devshells"
+          ]
+        ];
+        homeManagerModules = std.pick self [
+          "apparat"
+          "homeModules"
+        ];
+        constants = std.pick self [
+          "apparat"
+          "constants"
+        ];
+        lib = std.pick self [
+          "apparat"
+          "lib"
+        ];
+        types = std.pick self [
+          "apparat"
+          "types"
+        ];
+      };
 
   nixConfig = {
     extra-experimental-features = "nix-command flakes";
