@@ -1,9 +1,8 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ inputs, cell }:
+{ lib, super, ... }:
 let
-  inherit (inputs.cells.tree.lib) flatten flatten';
-  l = inputs.nixpkgs.lib // builtins;
+  inherit (super.tree) flatten flatten';
 in
 {
   inherit flatten flatten';
@@ -38,7 +37,7 @@ in
     => error: value is a string while a set was expected
     ```
   */
-  lift = attrs: l.foldl' (x: y: x // y) { } (l.attrValues attrs);
+  lift = attrs: lib.foldl' (x: y: x // y) { } (lib.attrValues attrs);
 
   /*
     Convert a list of strings to an attrset where the keys match the values.
@@ -47,5 +46,5 @@ in
 
     Example: enumAttrs ["foo" "bar"] => {foo = "foo"; bar = "bar";}
   */
-  enumAttrs = enum: l.genAttrs enum (s: s);
+  enumAttrs = enum: lib.genAttrs enum (s: s);
 }
