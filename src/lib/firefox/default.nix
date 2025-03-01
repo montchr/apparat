@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   l,
+  lib,
   root,
   self,
 }:
@@ -67,9 +68,7 @@ in
         modules
         ++ (l.singleton {
           _module.args = extraArgs // {
-            # FIXME: does not include builtins.toJSON ? what else?
-            inherit (inputs.nixpkgs) lib;
-            inherit theme;
+            inherit lib theme;
           };
           _module.freeformType =
             with l.types;
