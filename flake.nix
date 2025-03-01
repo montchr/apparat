@@ -17,7 +17,7 @@
   inputs.haumea.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs =
-    { flake-parts, ... }@inputs:
+    { flake-parts, nixpkgs, ... }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "aarch64-darwin"
@@ -30,6 +30,16 @@
 
         ./devshells.nix
       ];
+
+      flake.lib = inputs.haumea.lib.load {
+        src = ./src/lib;
+        inputs = {
+          inherit (nixpkgs) lib;
+          l = nixpkgs.lib // builtins;
+        };
+        transformer = inputs.haumea.lib.transformers.liftDefault;
+      };
+
     };
 
   # std.growOn {
