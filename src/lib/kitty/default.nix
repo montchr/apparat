@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   lib,
-  self,
+  super,
   root,
   ...
 }:
 let
   inherit (root.booleans) boolToYesNo;
   inherit (root.color) withHexPrefixes;
-  inherit (self) codepoints;
+  inherit (super) codepoints;
   inherit (lib.generators) mkKeyValueDefault toKeyValue;
   inherit (builtins) isBool;
 

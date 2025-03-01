@@ -4,11 +4,11 @@
 # Source: <https://github.com/divnix/digga/blob/0595ae70cdb5ccf1ab031199fe98551c4b378bd9/src/generators.nix>
 {
   l,
-  self,
+  super,
   ...
 }:
 /*
   Build a `homeConfigurations` attribute from a set of NixOS or nix-darwin
   system configurations.
 */
-configs: l.foldl (acc: c: acc // (self.userConfigsFrom c)) { } (l.attrValues configs)
+configs: l.foldl (acc: c: acc // (super.userConfigsFrom c)) { } (l.attrValues configs)

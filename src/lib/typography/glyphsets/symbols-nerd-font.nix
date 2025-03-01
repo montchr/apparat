@@ -3,7 +3,7 @@
 
 # Reference: https://github.com/ryanoasis/nerd-fonts/wiki/Glyph-Sets-and-Code-Points
 # Updated: <2024-05-08 Wed 11:03>
-{
+_: {
   ##: Seti-UI + Custom
   seti-ui-custom = [
     [

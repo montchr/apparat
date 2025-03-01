@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2023-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
+_:
 /*
   Recursively flatten a tree-like attribute set, where the resulting names
   map to the concatenated path of its value's original location in the tree.

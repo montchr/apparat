@@ -5,7 +5,7 @@
   root,
 }:
 let
-  inherit (root.strings.lib) test;
+  inherit (root.strings) test;
 in
 rec {
   # POSIX.1‐2017, 3.281 Portable Filename

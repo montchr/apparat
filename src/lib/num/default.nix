@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ self, ... }:
+{ super, self, ... }:
 let
-  inherit (self) genId;
+  inherit (super) genId;
 in
 {
   /*

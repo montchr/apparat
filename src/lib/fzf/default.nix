@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2022-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ root, ... }:
+{ l, root, ... }:
 let
   inherit (root.colors) withHexPrefixes;
   makeThemeAttrs' = import ./__makeThemeAttrs.nix;

@@ -4,11 +4,11 @@
 {
   l,
   root,
-  self,
+  super,
 }:
 let
   inherit (root.strings) hexchars;
-  inherit (self) mod;
+  inherit (super) mod;
 
   /*
     genId :: str -> uint32

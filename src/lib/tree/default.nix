@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2023-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-FileCopyrightText: Copyright (C) 2019-2022 Divnix and the Digga contributors
 # SPDX-License-Identifier: GPL-3.0-or-later AND MIT
-{ self, ... }:
+{ super, ... }:
 let
-  inherit (self) flatten treesWithValue;
+  inherit (super) flatten treesWithValue;
 
   /*
     Like `treesWithValue`, but with a pre-supplied no-op predicate to test a

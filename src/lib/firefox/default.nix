@@ -4,11 +4,11 @@
   l,
   lib,
   root,
-  self,
+  super,
 }:
 let
   inherit (root) attrsets;
-  inherit (self) userPrefValue;
+  inherit (super) userPrefValue;
 
   /*
     Generate a line to set a Firefox user preference.
@@ -27,7 +27,7 @@ let
   '';
 in
 {
-  inherit toUserPrefLine userPrefValue;
+  inherit toUserPrefLine;
 
   /*
     Generate lines setting Firefox user preferences from an attrset

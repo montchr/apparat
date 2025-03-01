@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 {
   l,
-  self,
+  super,
   root,
   ...
 }:
 let
   inherit (root.strings) maybeApplyPrefix;
-  inherit (self.constants) hexToDecMap;
+  inherit (super.constants) hexToDecMap;
 in
 {
-  inherit (self) hex2;
+  inherit (super) hex2;
 
   /*
     Calculate the integer sum of a hexadecimal string.

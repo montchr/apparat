@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2023-2024 Chris Montgomery <chris@cdom.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
-{ l, self, ... }:
+{ l, super, ... }:
 let
-  inherit (self.constants) hexPattern;
+  inherit (super.constants) hexPattern;
 
   hexPattern' = count: ''${hexPattern}{${l.toString count}}'';
 in
