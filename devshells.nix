@@ -7,14 +7,6 @@
 let
   inherit (self.lib.devshell) pkg pkg';
 in
-# FIXME: not yet working
-# categorised' = categorised apparat.devshellCategories;
-# general = categorised'.general.pkg;
-# maintenance' = categorised'.maintenance.pkg';
-# (general nixpkgs.just)
-# (maintenance' "inspect-lock" nixpkgs.nix-melt)
-# FIXME:
-# cats = apparat.devshellCategories;
 {
   perSystem =
     { pkgs, ... }:
@@ -26,7 +18,6 @@ in
           pkgs.deadnix
           pkgs.deadnix
           pkgs.fd
-          pkgs.gh # FIXME: remove, unnecessary
           pkgs.nodePackages.eslint
           pkgs.nodePackages.prettier
           pkgs.nodePackages.prettier-plugin-toml
