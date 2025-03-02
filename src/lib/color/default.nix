@@ -11,8 +11,6 @@ let
   inherit (super.constants) hexToDecMap;
 in
 {
-  inherit (super) hex2;
-
   /*
     Calculate the integer sum of a hexadecimal string.
 
