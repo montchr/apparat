@@ -5,6 +5,7 @@
 # Ref: <https://github.com/tinted-theming/base16-fzf/blob/0b01bc99b9a15b16cf194241e4b288eb4c511a21/templates/default.mustache>
 { colors }:
 with colors;
+# FIXME: these do not match the semantic aliases of root.color.genAliases
 {
   "bg" = base00;
   "bg+" = base01;

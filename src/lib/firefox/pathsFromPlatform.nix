@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2017-2022 Home Manager contributors
 # SPDX-License-Identifier: GPL-3.0-or-later OR MIT
 # via https://github.com/nix-community/home-manager/blob/e1f1160284198a68ea8c7fffbbb1436f99e46ef9/modules/programs/firefox.nix#L11-L20
-hostPlatform: rec {
+_: hostPlatform: rec {
   mozillaConfig = if hostPlatform.isDarwin then "Library/Application Support/Mozilla" else ".mozilla";
   firefoxConfig =
     if hostPlatform.isDarwin then "Library/Application Support/Firefox" else "${mozillaConfig}/firefox";
