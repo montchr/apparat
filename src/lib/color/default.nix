@@ -196,7 +196,10 @@ in
           let
             rounded = builtins.floor ((validateAlphaComponent "a" rgb.a) * 255.0 + 0.5);
             # HACK: builtins.floor returns a float (e.g. 153.0), but we
-            # need an integer (153).  JSON round-trip is the cleanest option.
+            # need an integer (153).  JSON round-trip is the cleanest
+            # option.  BUT, BEWARE:
+            # https://github.com/NixOS/nix/issues/5733  Basically,
+            # floats in Nix are very broken.
             alphaInt = builtins.fromJSON (builtins.toJSON rounded);
           in
           alphaInt
