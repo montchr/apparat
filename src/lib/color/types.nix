@@ -19,8 +19,8 @@ in
       && (((lib.match rgbHexPattern x) == [ ]) || ((lib.match rgbaHexPattern x) == [ ]));
   };
 
-  rgbChannelInt = l.types.ints.u8;
-  rgbChannelHex = l.types.strMatching rgbChannelHexPattern;
-  rgbHex = l.types.strMatching rgbHexPattern;
-  rgbaHex = l.types.strMatching rgbaHexPattern;
+  rgbChannelInt = lib.types.ints.u8;
+  rgbChannelHex = lib.types.strMatching rgbChannelHexPattern;
+  rgbHex = lib.types.strMatching rgbHexPattern;
+  rgbaHex = lib.types.strMatching rgbaHexPattern;
 }
