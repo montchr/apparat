@@ -27,6 +27,7 @@ let
   transformFirstChar = f: s: (f (l.substring 0 1 s)) + l.substring 1 (-1) s;
 in
 {
+  inherit (root.misc) isEmpty;
   inherit (root.color) withHexPrefixes;
   inherit testString transformFirstChar;
 

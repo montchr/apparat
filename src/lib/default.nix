@@ -7,6 +7,8 @@
 
   inherit (root.booleans) boolToOnOffString boolToYesNoString tern;
 
+  inherit (root.misc) isEmpty;
+
   inherit (root.networking) getFqdn normalize-ip6-addr uri;
 
   inherit (root.nums)
