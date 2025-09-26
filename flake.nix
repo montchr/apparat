@@ -3,18 +3,25 @@
 {
   description = "apparat";
 
-  ##: core
-  inputs.flake-parts.url = "github:hercules-ci/flake-parts";
-  inputs.devshell.url = "github:numtide/devshell";
-  inputs.haumea.url = "github:nix-community/haumea";
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-  ##: placeholders
-  inputs.blank.url = "github:divnix/blank";
-  inputs.nix-colors.follows = "blank";
-
-  ##: deduped
-  inputs.haumea.inputs.nixpkgs.follows = "nixpkgs";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    devshell.url = "github:numtide/devshell";
+    haumea = {
+      url = "github:nix-community/haumea";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-unit = {
+      url = "github:nix-community/nix-unit";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+    };
+    globset = {
+      url = "github:pdtpartners/globset";
+      inputs.nixpkgs-lib.follows = "nixpkgs-lib";
+    };
+    nixpkgs-lib.follows = "flake-parts/nixpkgs-lib";
+  };
 
   outputs =
     { flake-parts, nixpkgs, ... }@inputs:
@@ -29,6 +36,7 @@
         inputs.devshell.flakeModule
 
         ./devshells.nix
+        ./tests
       ];
 
       flake.lib = inputs.haumea.lib.load {

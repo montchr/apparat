@@ -9,7 +9,19 @@ let
 in
 {
   perSystem =
-    { pkgs, ... }:
+    { inputs', pkgs, ... }:
+    let
+      difftastic-16k = pkgs.difftastic.overrideAttrs (oldAttrs: {
+        JEMALLOC_SYS_WITH_LG_PAGE = "16";
+      });
+
+      nix-unit = inputs'.nix-unit.packages.default.overrideAttrs (oldAttrs: {
+        postInstall = ''
+          wrapProgram "$out/bin/nix-unit" --prefix PATH : ${difftastic-16k}/bin
+        '';
+      });
+
+    in
     {
       devshells.default = {
         devshell.name = "apparat";
@@ -18,17 +30,14 @@ in
           pkgs.deadnix
           pkgs.deadnix
           pkgs.fd
+          nix-unit
           pkgs.nodePackages.eslint
           pkgs.nodePackages.prettier
-          pkgs.nodePackages.prettier-plugin-toml
           pkgs.ripgrep
           pkgs.shfmt
           pkgs.statix
           pkgs.treefmt
         ];
-        devshell.startup.prettier-plugin-toml = lib.stringsWithDeps.noDepEntry ''
-          export NODE_PATH="${pkgs.nodePackages.prettier-plugin-toml}/lib/node_modules"
-        '';
         commands = [
           (pkg "general" pkgs.just)
           (pkg "legal" pkgs.reuse)
