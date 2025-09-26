@@ -24,6 +24,7 @@
           flake-parts
           devshell
           globset
+          haumea
           nix-unit
           ;
       };
